@@ -2,32 +2,171 @@
 
 namespace Tests\Feature;
 
+use App\Http\Controllers\PortfolioController;
+use App\Support\Sitemap;
 use Tests\TestCase;
 
 class PortfolioPagesTest extends TestCase
 {
-    public function test_home_uses_developer_title_and_seo(): void
+    public function test_home_uses_backend_positioning_title_and_seo(): void
     {
         $response = $this->get('/');
 
         $response->assertOk();
-        $response->assertSee('Developer building web', false);
-        $response->assertSee('applications and APIs', false);
+        $response->assertSee('PHP and backend developer building web applications and APIs', false);
         $response->assertDontSee('heroTypewriter(', false);
         $response->assertDontSee('Full-stack', false);
-        $response->assertSee('Madhusudan Timalsina | Developer', false);
-        $response->assertDontSee('Backend Developer', false);
+        $response->assertSee('Madhusudan Timalsina | PHP & Backend Developer in Nepal');
         $response->assertSee('My Biography', false);
         $response->assertSee('My Success Work', false);
         $response->assertSee('areaServed', false);
     }
 
-    public function test_home_does_not_expose_backend_developer_identity(): void
+    public function test_home_has_one_h1_with_name_role_and_nepal(): void
     {
-        $response = $this->get('/');
+        $content = $this->get('/')->assertOk()->getContent();
+
+        $this->assertSame(1, preg_match_all('/<h1[\s>]/', $content));
+        $this->assertStringContainsString('Madhusudan Timalsina', $this->h1Text($content));
+        $this->assertStringContainsString('PHP & Backend Developer in Nepal', html_entity_decode($this->h1Text($content)));
+    }
+
+    public function test_person_schema_has_alternate_name_and_job_title(): void
+    {
+        $content = $this->get('/')->assertOk()->getContent();
+
+        $this->assertStringContainsString('"alternateName":["ssmartsarks"]', $content);
+        $this->assertStringContainsString('"jobTitle":"PHP & Backend Developer"', $content);
+    }
+
+    public function test_home_intro_is_substantial_text(): void
+    {
+        $intro = config('portfolio.about_intro');
+
+        $this->assertGreaterThanOrEqual(100, str_word_count($intro));
+        $this->assertLessThanOrEqual(150, str_word_count($intro));
+        foreach (['Madhusudan Timalsina', 'Nepal', 'PHP', 'backend', 'database design', 'Laravel', 'MySQL'] as $word) {
+            $this->assertStringContainsString($word, $intro);
+        }
+    }
+
+    public function test_every_page_has_unique_title_and_description(): void
+    {
+        $titles = [];
+        $descriptions = [];
+
+        foreach (['/', '/about', '/skills', '/projects', '/services', '/blog', '/education', '/contact'] as $path) {
+            $content = $this->get($path)->assertOk()->getContent();
+            preg_match('/<title>(.*?)<\/title>/s', $content, $title);
+            preg_match('/<meta name="description" content="(.*?)">/s', $content, $description);
+
+            $titles[] = $title[1];
+            $descriptions[] = $description[1];
+        }
+
+        $this->assertCount(count($titles), array_unique($titles));
+        $this->assertCount(count($descriptions), array_unique($descriptions));
+    }
+
+    public function test_services_index_lists_every_service(): void
+    {
+        $response = $this->get('/services');
 
         $response->assertOk();
-        $this->assertStringNotContainsString('Backend Developer', $response->getContent());
+        $response->assertSee('PHP and backend development services in Nepal');
+        foreach (config('portfolio.services') as $service) {
+            $response->assertSee(route('services.show', $service['slug']), false);
+        }
+    }
+
+    public function test_service_page_renders_with_service_schema(): void
+    {
+        $response = $this->get('/services/rest-api-development');
+
+        $response->assertOk();
+        $response->assertSee('REST API development in Nepal');
+        $response->assertSee('"@type":"Service"', false);
+        $response->assertSee('FAQPage', false);
+    }
+
+    public function test_every_service_page_returns_200_and_unknown_is_404(): void
+    {
+        foreach (config('portfolio.services') as $service) {
+            $this->get('/services/'.$service['slug'])->assertOk();
+        }
+
+        $this->get('/services/does-not-exist')->assertNotFound();
+    }
+
+    public function test_blog_index_and_published_post_render(): void
+    {
+        $this->get('/blog')->assertOk()->assertSee('PHP, Laravel and MySQL blog');
+
+        $response = $this->get('/blog/how-to-design-a-database-for-a-school-management-system');
+        $response->assertOk();
+        $response->assertSee('How to design a database for a school management system');
+        $response->assertSee('BlogPosting', false);
+        $response->assertSee('property="og:type" content="article"', false);
+    }
+
+    public function test_draft_blog_post_is_not_public(): void
+    {
+        $this->get('/blog/laravel-rest-api-tutorial')->assertNotFound();
+    }
+
+    public function test_sitemap_lists_all_published_urls_and_no_drafts(): void
+    {
+        $response = $this->get('/sitemap.xml');
+
+        $response->assertOk();
+        $xml = $response->getContent();
+
+        foreach (config('portfolio.projects') as $project) {
+            $this->assertStringContainsString('/projects/'.$project['slug'].'</loc>', $xml);
+        }
+        foreach (config('portfolio.services') as $service) {
+            $this->assertStringContainsString('/services/'.$service['slug'].'</loc>', $xml);
+        }
+        foreach (config('portfolio.skills') as $skill) {
+            $this->assertStringContainsString('/stack/'.$skill['slug'].'</loc>', $xml);
+        }
+        $this->assertStringContainsString('/blog/how-to-design-a-database-for-a-school-management-system</loc>', $xml);
+        $this->assertStringNotContainsString('laravel-rest-api-tutorial', $xml);
+        $this->assertStringContainsString('<lastmod>', $xml);
+    }
+
+    public function test_sitemap_and_canonical_use_trailing_slash_when_enabled(): void
+    {
+        config(['portfolio.seo.trailing_slash' => true]);
+
+        $this->assertStringContainsString('https://madhusudantimalsina.com.np/about/</loc>', Sitemap::xml());
+        $this->get('/about')->assertSee('<link rel="canonical" href="https://madhusudantimalsina.com.np/about/">', false);
+        $this->get('/')->assertSee('<link rel="canonical" href="https://madhusudantimalsina.com.np/">', false);
+    }
+
+    public function test_canonical_has_no_trailing_slash_on_php_hosting(): void
+    {
+        $this->get('/about')->assertSee('<link rel="canonical" href="https://madhusudantimalsina.com.np/about">', false);
+    }
+
+    public function test_robots_txt_points_to_sitemap(): void
+    {
+        $this->assertStringContainsString('Sitemap: https://madhusudantimalsina.com.np/sitemap.xml', Sitemap::robots());
+    }
+
+    public function test_not_found_page_is_noindex(): void
+    {
+        $html = app(PortfolioController::class)->notFound()->render();
+
+        $this->assertStringContainsString('<meta name="robots" content="noindex, follow">', $html);
+        $this->assertStringContainsString('Page not found', $html);
+    }
+
+    private function h1Text(string $content): string
+    {
+        preg_match('/<h1[^>]*>(.*?)<\/h1>/s', $content, $match);
+
+        return trim(preg_replace('/\s+/', ' ', strip_tags($match[1] ?? '')));
     }
 
     public function test_projects_page_has_filter_markup(): void
@@ -39,7 +178,6 @@ class PortfolioPagesTest extends TestCase
         $response->assertSee('projectFilters(', false);
         $response->assertSee('Filter by type', false);
         $response->assertSee('Filter by technology', false);
-        $this->assertStringNotContainsString('Backend Developer', $response->getContent());
     }
 
     public function test_project_show_returns_200_for_known_slug(): void

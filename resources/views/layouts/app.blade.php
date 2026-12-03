@@ -17,7 +17,7 @@
         })();
     </script>
     @if ($pageKey === 'home')
-        <link rel="preload" as="image" href="{{ asset('images/portrait.jpg') }}" type="image/jpeg" fetchpriority="high">
+        <link rel="preload" as="image" href="{{ asset(ltrim(config('portfolio.hero_photo', '/images/hero-new.jpeg'), '/')) }}" type="image/jpeg" fetchpriority="high">
         <link rel="preload" as="image" href="{{ asset('images/bgimage.webp') }}" type="image/webp">
     @endif
     <title>{{ $seo['title'] }}</title>
@@ -26,12 +26,17 @@
         <meta name="keywords" content="{{ $seo['keywords'] }}">
     @endif
     <meta name="author" content="{{ $portfolio['full_name'] }}">
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="robots" content="{{ $seo['robots'] }}">
     <meta name="theme-color" content="{{ $seo['theme_color'] }}">
     <meta name="color-scheme" content="light dark">
     <link rel="canonical" href="{{ $seo['canonical'] }}">
 
-    <meta property="og:type" content="{{ $pageKey === 'home' ? 'website' : 'profile' }}">
+    <meta property="og:type" content="{{ $seo['og_type'] }}">
+    @if (! empty($seo['article']))
+        <meta property="article:published_time" content="{{ $seo['article']['published'] }}">
+        <meta property="article:modified_time" content="{{ $seo['article']['modified'] }}">
+        <meta property="article:author" content="{{ $portfolio['full_name'] }}">
+    @endif
     <meta property="og:site_name" content="{{ $seo['site_name'] }}">
     <meta property="og:locale" content="{{ $seo['locale'] }}">
     <meta property="og:url" content="{{ $seo['canonical'] }}">
@@ -57,9 +62,17 @@
             ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => $seo['site_url'].'/'],
         ];
         if ($pageKey !== 'home') {
+            if (! empty($seo['parent'])) {
+                $breadcrumbItems[] = [
+                    '@type' => 'ListItem',
+                    'position' => count($breadcrumbItems) + 1,
+                    'name' => $seo['parent']['name'],
+                    'item' => $seo['parent']['url'],
+                ];
+            }
             $breadcrumbItems[] = [
                 '@type' => 'ListItem',
-                'position' => 2,
+                'position' => count($breadcrumbItems) + 1,
                 'name' => $seo['h1'] ?? ucfirst($pageKey),
                 'item' => $seo['canonical'],
             ];
@@ -69,6 +82,7 @@
                 '@type' => 'Person',
                 '@id' => $personId,
                 'name' => $portfolio['full_name'],
+                'alternateName' => $seo['alternate_names'],
                 'url' => $seo['site_url'].'/',
                 'image' => $seo['og_image'],
                 'jobTitle' => $portfolio['title'],
@@ -99,10 +113,10 @@
                     'name' => 'Apex College',
                 ],
                 'knowsAbout' => $seo['knows_about'] ?? $portfolio['backend_stack'],
-                'sameAs' => array_values(array_filter([
+                'sameAs' => array_values(array_unique(array_filter(array_merge([
                     $portfolio['social']['linkedin'] ?? null,
                     $portfolio['social']['github'] ?? null,
-                ])),
+                ], $seo['same_as'])))),
             ],
             [
                 '@type' => 'WebSite',
@@ -129,7 +143,7 @@
                 'itemListElement' => $breadcrumbItems,
             ],
         ];
-        if (! empty($seo['faqs']) && ($pageKey === 'contact' || str_starts_with($seo['path'] ?? '', '/stack/'))) {
+        if (! empty($seo['faqs']) && ($pageKey === 'contact' || str_starts_with($seo['path'] ?? '', '/stack/') || str_starts_with($seo['path'] ?? '', '/services/'))) {
             $graph[] = [
                 '@type' => 'FAQPage',
                 '@id' => $seo['canonical'].'#faq',
@@ -152,11 +166,15 @@
                 'inLanguage' => 'en',
             ];
         }
+        foreach ($seo['extra_schema'] as $node) {
+            $graph[] = $node;
+        }
         $jsonLd = ['@context' => 'https://schema.org', '@graph' => $graph];
     @endphp
     <script type="application/ld+json">{!! json_encode($jsonLd, JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE) !!}</script>
 
-    @php($usingViteDev = file_exists(public_path('hot')))
+    {{-- A running "npm run dev" leaves public/hot behind. The static export must ignore it so docs/ gets the production build. --}}
+    @php($usingViteDev = ! config('portfolio.static_export') && file_exists(public_path('hot')))
     @if ($usingViteDev)
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     @else

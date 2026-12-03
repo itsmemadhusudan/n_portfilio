@@ -5,8 +5,10 @@
 
     <div class="hero__inner">
         <div class="hero__copy hero-enter">
-            <p class="hero__hello">Hi, I'm {{ $portfolio['name'] }},</p>
-            <h1 id="hero-heading" class="hero__role">{{ $portfolio['hero_role'] ?? $portfolio['title'] }}</h1>
+            <h1 id="hero-heading" class="hero__heading">
+                <span class="hero__hello">Hi, I'm {{ $portfolio['full_name'] }},</span>
+                <span class="hero__role">{{ $portfolio['hero_role'] ?? $portfolio['title'] }}</span>
+            </h1>
             <p class="hero__desc">
                 {{ $portfolio['headline'] }}. {{ $portfolio['tagline'] }}
             </p>
@@ -19,8 +21,8 @@
         <div class="hero__visual hero-enter hero-enter--delay">
             <div class="hero-photo reveal-scale">
                 <img
-                    src="{{ asset(ltrim($portfolio['photo_cutout'] ?? '/images/portrait.jpg', '/')) }}"
-                    alt="{{ $portfolio['full_name'] }}, {{ $portfolio['title'] }}"
+                    src="{{ asset(ltrim($portfolio['hero_photo'] ?? $portfolio['photo_cutout'] ?? '/images/portrait.jpg', '/')) }}"
+                    alt="{{ $portfolio['full_name'] }}, {{ $portfolio['title'] }} in Nepal"
                     width="420"
                     height="525"
                     fetchpriority="high"

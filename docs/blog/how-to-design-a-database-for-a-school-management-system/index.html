@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="google-site-verification" content="K8Ai_OXXDW3Ph4PMbheHyoZ1G1vXbPonnIAcqas9Yh4" />
+    <script>
+        (() => {
+            try {
+                const saved = localStorage.getItem('theme');
+                if (saved === 'dark') {
+                    document.documentElement.classList.add('dark');
+                } else {
+                    document.documentElement.classList.remove('dark');
+                }
+            } catch (_) {}
+        })();
+    </script>
+        <title>How to design a database for a school management system | Madhusudan Timalsina</title>
+    <meta name="description" content="A practical MySQL schema walkthrough for a school management system: students, enrollments, attendance and marks, with constraints and indexes that keep it fast.">
+            <meta name="keywords" content="Madhusudan Timalsina, ssmartsarks, PHP developer Nepal, backend developer Nepal, Laravel developer Nepal, database designer Nepal, API developer Nepal, MySQL developer Nepal, freelance PHP developer Nepal, freelance backend developer Nepal, hire PHP developer Nepal">
+        <meta name="author" content="Madhusudan Timalsina">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="theme-color" content="#0F3A3F">
+    <meta name="color-scheme" content="light dark">
+    <link rel="canonical" href="https://madhusudantimalsina.com.np/blog/how-to-design-a-database-for-a-school-management-system/">
+
+    <meta property="og:type" content="article">
+            <meta property="article:published_time" content="2026-12-03">
+        <meta property="article:modified_time" content="2026-12-03">
+        <meta property="article:author" content="Madhusudan Timalsina">
+        <meta property="og:site_name" content="Madhusudan Timalsina">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:url" content="https://madhusudantimalsina.com.np/blog/how-to-design-a-database-for-a-school-management-system/">
+    <meta property="og:title" content="How to design a database for a school management system | Madhusudan Timalsina">
+    <meta property="og:description" content="A practical MySQL schema walkthrough for a school management system: students, enrollments, attendance and marks, with constraints and indexes that keep it fast.">
+    <meta property="og:image" content="https://madhusudantimalsina.com.np/images/portrait.jpg">
+    <meta property="og:image:alt" content="Madhusudan Timalsina, PHP and backend developer in Lalitpur, Nepal">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="How to design a database for a school management system | Madhusudan Timalsina">
+    <meta name="twitter:description" content="A practical MySQL schema walkthrough for a school management system: students, enrollments, attendance and marks, with constraints and indexes that keep it fast.">
+    <meta name="twitter:image" content="https://madhusudantimalsina.com.np/images/portrait.jpg">
+    <meta name="twitter:image:alt" content="Madhusudan Timalsina, PHP and backend developer in Lalitpur, Nepal">
+
+    <link rel="icon" href="https://madhusudantimalsina.com.np/images/logo/logo-icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="https://madhusudantimalsina.com.np/images/logo/logo-icon.svg">
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="https://madhusudantimalsina.com.np/sitemap.xml">
+
+        <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://madhusudantimalsina.com.np/#person","name":"Madhusudan Timalsina","alternateName":["ssmartsarks"],"url":"https://madhusudantimalsina.com.np/","image":"https://madhusudantimalsina.com.np/images/portrait.jpg","jobTitle":"PHP & Backend Developer","description":"Madhusudan Timalsina is a PHP and backend developer in Nepal, available as a freelance PHP developer and freelance backend developer. He designs databases, builds REST APIs and develops Laravel web applications with MySQL and PostgreSQL, using Node.js, React and Vue.js when a product needs them. Based in Lalitpur and serving Kathmandu and remote clients, he works as a developer at Smart Sarks and is completing his BCIS at Apex College. His work covers JWT authentication, database schema design, SQL query optimization and backend architecture for school, e-commerce and business systems, as a Nepali developer focused on reliable, maintainable software.","email":"mailto:timmadh@gmail.com","address":{"@type":"PostalAddress","addressCountry":"NP","addressLocality":"Lalitpur","addressRegion":"Bagmati"},"areaServed":[{"@type":"City","name":"Lalitpur"},{"@type":"City","name":"Kathmandu"},{"@type":"Country","name":"Nepal"},"Remote"],"worksFor":{"@type":"Organization","name":"Smart Sarks"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Apex College"},"knowsAbout":["PHP","Laravel","MySQL","PostgreSQL","Database design","Database schema design","SQL query optimization","REST API development","JSON API","JWT authentication","Backend architecture","Node.js","React","Vue.js","Python","Web application development"],"sameAs":["https://www.linkedin.com/in/madhusudan-timalsina-75a910183/","https://github.com/itsmemadhusudan"]},{"@type":"WebSite","@id":"https://madhusudantimalsina.com.np/#website","url":"https://madhusudantimalsina.com.np/","name":"Madhusudan Timalsina","description":"A practical MySQL schema walkthrough for a school management system: students, enrollments, attendance and marks, with constraints and indexes that keep it fast.","publisher":{"@id":"https://madhusudantimalsina.com.np/#person"},"inLanguage":"en"},{"@type":"WebPage","@id":"https://madhusudantimalsina.com.np/blog/how-to-design-a-database-for-a-school-management-system/#webpage","url":"https://madhusudantimalsina.com.np/blog/how-to-design-a-database-for-a-school-management-system/","name":"How to design a database for a school management system | Madhusudan Timalsina","description":"A practical MySQL schema walkthrough for a school management system: students, enrollments, attendance and marks, with constraints and indexes that keep it fast.","isPartOf":{"@id":"https://madhusudantimalsina.com.np/#website"},"about":{"@id":"https://madhusudantimalsina.com.np/#person"},"inLanguage":"en"},{"@type":"BreadcrumbList","@id":"https://madhusudantimalsina.com.np/blog/how-to-design-a-database-for-a-school-management-system/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://madhusudantimalsina.com.np/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://madhusudantimalsina.com.np/blog/"},{"@type":"ListItem","position":3,"name":"How to design a database for a school management system","item":"https://madhusudantimalsina.com.np/blog/how-to-design-a-database-for-a-school-management-system/"}]},{"@type":"BlogPosting","@id":"https://madhusudantimalsina.com.np/blog/how-to-design-a-database-for-a-school-management-system/#post","headline":"How to design a database for a school management system","description":"A practical MySQL schema walkthrough for a school management system: students, enrollments, attendance and marks, with constraints and indexes that keep it fast.","image":"https://madhusudantimalsina.com.np/images/portrait.jpg","datePublished":"2026-12-03","dateModified":"2026-12-03","author":{"@id":"https://madhusudantimalsina.com.np/#person"},"publisher":{"@id":"https://madhusudantimalsina.com.np/#person"},"mainEntityOfPage":"https://madhusudantimalsina.com.np/blog/how-to-design-a-database-for-a-school-management-system/","keywords":"how to design a database for a school management system","inLanguage":"en"}]}</script>
+
+    
+                <style>:root{--primary:#0b8a6f;--hero-bg:#0f3a3f;--header-h:78px;--font:'DM Sans',system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;font-family:var(--font);background:#fff;color:#3b3f45}
+.site-header{position:fixed;inset:0 0 auto;z-index:50;height:var(--header-h)}
+.hero{min-height:100vh;background:var(--hero-bg);color:#fff;padding-top:calc(var(--header-h) + 2rem)}
+.brand{display:inline-flex;align-items:center;gap:.55rem;color:#fff;font-weight:700}
+</style>
+        <link rel="preload" as="style" href="https://madhusudantimalsina.com.np/build/assets/app-FKfoJkz-.css" onload="this.onload=null;this.rel='stylesheet'">
+        <noscript><link rel="stylesheet" href="https://madhusudantimalsina.com.np/build/assets/app-FKfoJkz-.css"></noscript>
+        <link rel="modulepreload" as="script" href="https://madhusudantimalsina.com.np/build/assets/app-BL6Q5w3e.js" /><script type="module" src="https://madhusudantimalsina.com.np/build/assets/app-BL6Q5w3e.js"></script>    </head>
+<body data-page="blog">
+    <a href="#main-content" class="sr-only focus:not-sr-only">Skip to content</a>
+    <header class="site-header is-solid" data-site-header>
+    <div class="container site-header__inner">
+        <a href="https://madhusudantimalsina.com.np" class="brand" aria-label="Madhusudan Timalsina home">
+            <img
+                class="brand__logo brand__logo--full"
+                src="https://madhusudantimalsina.com.np/images/logo/logo-light.svg"
+                alt="Madhusudan Timalsina"
+                width="240"
+                height="40"
+            >
+            <img
+                class="brand__logo brand__logo--icon"
+                src="https://madhusudantimalsina.com.np/images/logo/logo-icon.svg"
+                alt="Madhusudan Timalsina"
+                width="40"
+                height="40"
+            >
+        </a>
+
+        <nav class="nav-desktop" aria-label="Primary">
+                                                <a class="nav-link " href="https://madhusudantimalsina.com.np">Home</a>
+                                                                <a class="nav-link " href="/#about">About</a>
+                                                                <a class="nav-link " href="https://madhusudantimalsina.com.np/services/">Services</a>
+                                                                <div class="nav-item" data-dropdown>
+                        <button type="button" class="nav-link" aria-expanded="false" aria-haspopup="true">
+                            Stack
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                        </button>
+                        <div class="nav-item__menu" role="menu">
+                                                            <a role="menuitem" href="https://madhusudantimalsina.com.np/stack/php/">PHP</a>
+                                                            <a role="menuitem" href="https://madhusudantimalsina.com.np/stack/laravel/">Laravel</a>
+                                                            <a role="menuitem" href="https://madhusudantimalsina.com.np/stack/react/">React</a>
+                                                            <a role="menuitem" href="https://madhusudantimalsina.com.np/stack/nodejs/">Node.js</a>
+                                                            <a role="menuitem" href="https://madhusudantimalsina.com.np/skills/">View all</a>
+                                                    </div>
+                    </div>
+                                                                <div class="nav-item" data-dropdown>
+                        <button type="button" class="nav-link" aria-expanded="false" aria-haspopup="true">
+                            Pages
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                        </button>
+                        <div class="nav-item__menu" role="menu">
+                                                            <a role="menuitem" href="https://madhusudantimalsina.com.np/projects/">Projects</a>
+                                                            <a role="menuitem" href="https://madhusudantimalsina.com.np/skills/">Technology Stack</a>
+                                                            <a role="menuitem" href="https://madhusudantimalsina.com.np/blog/">Blog</a>
+                                                            <a role="menuitem" href="https://madhusudantimalsina.com.np/education/">Education</a>
+                                                            <a role="menuitem" href="https://madhusudantimalsina.com.np/about/">About</a>
+                                                    </div>
+                    </div>
+                                                                <a class="nav-link " href="https://madhusudantimalsina.com.np/contact/">Contact</a>
+                                    </nav>
+
+        <div class="header-actions">
+            <a href="https://madhusudantimalsina.com.np/contact/" class="btn btn--primary btn--hire">Hire Me</a>
+            <button type="button" class="icon-btn" data-search-open aria-label="Open search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            </button>
+            <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle dark mode">
+                <svg data-icon-moon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 14.5A8.5 8.5 0 1 1 9.5 3 7 7 0 0 0 21 14.5z"/></svg>
+                <svg data-icon-sun viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" hidden><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+            </button>
+            <button type="button" class="icon-btn nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            </button>
+        </div>
+    </div>
+</header>
+
+<div id="mobile-nav" class="mobile-panel" data-mobile-panel hidden>
+                        <a href="https://madhusudantimalsina.com.np">Home</a>
+                                <a href="/#about">About</a>
+                                <a href="https://madhusudantimalsina.com.np/services/">Services</a>
+                                <button type="button" class="mobile-acc" data-mobile-acc aria-expanded="false">
+                Stack
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="mobile-panel__sub">
+                                    <a href="https://madhusudantimalsina.com.np/stack/php/">PHP</a>
+                                    <a href="https://madhusudantimalsina.com.np/stack/laravel/">Laravel</a>
+                                    <a href="https://madhusudantimalsina.com.np/stack/react/">React</a>
+                                    <a href="https://madhusudantimalsina.com.np/stack/nodejs/">Node.js</a>
+                                    <a href="https://madhusudantimalsina.com.np/skills/">View all</a>
+                            </div>
+                                <button type="button" class="mobile-acc" data-mobile-acc aria-expanded="false">
+                Pages
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="mobile-panel__sub">
+                                    <a href="https://madhusudantimalsina.com.np/projects/">Projects</a>
+                                    <a href="https://madhusudantimalsina.com.np/skills/">Technology Stack</a>
+                                    <a href="https://madhusudantimalsina.com.np/blog/">Blog</a>
+                                    <a href="https://madhusudantimalsina.com.np/education/">Education</a>
+                                    <a href="https://madhusudantimalsina.com.np/about/">About</a>
+                            </div>
+                                <a href="https://madhusudantimalsina.com.np/contact/">Contact</a>
+                <div style="margin-top: 1.25rem">
+        <a href="https://madhusudantimalsina.com.np/contact/" class="btn btn--primary" style="width:100%">Hire Me</a>
+    </div>
+</div>
+    <main id="main-content">
+            <section class="page-hero">
+    <div class="container">
+                    <p class="eyebrow" style="color: rgba(255,255,255,0.7)">Blog</p>
+                <h1>How to design a database for a school management system</h1>
+                    <p>A practical MySQL schema walkthrough for a school management system: students, enrollments, attendance and marks, with constraints and indexes that keep it fast.</p>
+            </div>
+</section>
+
+    <section class="page-body stack-guide">
+        <div class="container">
+            <p class="muted" style="margin-bottom:1rem">
+                By Madhusudan Timalsina ·
+                <time datetime="2026-12-03">December 3, 2026</time>
+                 · 7 min read             </p>
+
+            <article class="ui-card prose-block" style="margin-bottom:1.5rem">
+                                    <p>A school management system looks simple on a whiteboard: students, teachers, classes, marks. In practice most of the pain comes from the database. If the data model is wrong, every report is slow, every promotion at the end of the year is a manual fix and every new requirement needs a migration nobody wants to write.</p>
+                                    <p>This is the approach I use when I design the database for a school management system. The examples are MySQL, and the same ideas carry over to PostgreSQL and to Laravel migrations.</p>
+                
+                                    <section>
+                        <h2>1. Start with the real-world entities</h2>
+                                                    <p>Before writing any SQL, list the things the school actually tracks and how they relate. For most schools the core list is short:</p>
+                                                                            <ul>
+                                                                    <li>People: students, guardians and staff (teachers, accountants, administrators)</li>
+                                                                    <li>Structure: academic years, classes, sections and subjects</li>
+                                                                    <li>Activity: enrollments, attendance, exams and marks</li>
+                                                                    <li>Money: fee structures, invoices and payments</li>
+                                                            </ul>
+                                                                                                    <p>Draw one box per entity and one line per relationship (one-to-many or many-to-many). If you cannot explain a line in one sentence, the model is not ready.</p>
+                                            </section>
+                                    <section>
+                        <h2>2. Separate accounts from people</h2>
+                                                    <p>A login account is not the same thing as a student or a teacher. Keep a single users table for authentication and role, and keep profile data in its own tables. That lets a teacher also be a guardian without duplicating accounts, and it keeps password and token handling in one place.</p>
+                                                                                                    <pre style="overflow-x:auto;padding:1rem;border-radius:var(--radius);background:var(--bg-light);border:1px solid var(--border);font-size:.85rem;line-height:1.5"><code>CREATE TABLE users (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    email VARCHAR(190) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL,
+    role ENUM(&#039;admin&#039;,&#039;teacher&#039;,&#039;student&#039;,&#039;guardian&#039;) NOT NULL,
+    created_at TIMESTAMP NULL
+);
+
+CREATE TABLE students (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    user_id BIGINT UNSIGNED NULL,
+    admission_no VARCHAR(30) NOT NULL UNIQUE,
+    first_name VARCHAR(80) NOT NULL,
+    last_name VARCHAR(80) NOT NULL,
+    date_of_birth DATE NOT NULL,
+    FOREIGN KEY (user_id) REFERENCES users(id)
+);</code></pre>
+                                                                    </section>
+                                    <section>
+                        <h2>3. Model enrollment as its own table</h2>
+                                                    <p>The most common mistake is storing the current class directly on the student row. The moment the academic year ends, you either overwrite history or you add messy &quot;previous class&quot; columns.</p>
+                                                    <p>Instead, create an enrollments table that links a student to a section for one academic year. History stays intact, promotion becomes an insert, and reports for any past year keep working.</p>
+                                                                                                    <pre style="overflow-x:auto;padding:1rem;border-radius:var(--radius);background:var(--bg-light);border:1px solid var(--border);font-size:.85rem;line-height:1.5"><code>CREATE TABLE academic_years (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(20) NOT NULL UNIQUE,
+    starts_on DATE NOT NULL,
+    ends_on DATE NOT NULL
+);
+
+CREATE TABLE sections (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    class_name VARCHAR(40) NOT NULL,
+    section_name VARCHAR(10) NOT NULL,
+    UNIQUE KEY uq_class_section (class_name, section_name)
+);
+
+CREATE TABLE enrollments (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    student_id BIGINT UNSIGNED NOT NULL,
+    section_id INT UNSIGNED NOT NULL,
+    academic_year_id INT UNSIGNED NOT NULL,
+    roll_no INT UNSIGNED NULL,
+    UNIQUE KEY uq_student_year (student_id, academic_year_id),
+    FOREIGN KEY (student_id) REFERENCES students(id),
+    FOREIGN KEY (section_id) REFERENCES sections(id),
+    FOREIGN KEY (academic_year_id) REFERENCES academic_years(id)
+);</code></pre>
+                                                                    </section>
+                                    <section>
+                        <h2>4. Design attendance and marks for volume</h2>
+                                                    <p>Attendance and marks are the largest tables in the system. A school with 1,000 students generates well over 200,000 attendance rows a year. Reference the enrollment, not the student, and add a unique key so the same day or exam cannot be recorded twice.</p>
+                                                                                                    <pre style="overflow-x:auto;padding:1rem;border-radius:var(--radius);background:var(--bg-light);border:1px solid var(--border);font-size:.85rem;line-height:1.5"><code>CREATE TABLE attendance (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    enrollment_id BIGINT UNSIGNED NOT NULL,
+    attended_on DATE NOT NULL,
+    status ENUM(&#039;present&#039;,&#039;absent&#039;,&#039;late&#039;,&#039;leave&#039;) NOT NULL,
+    UNIQUE KEY uq_enrollment_day (enrollment_id, attended_on),
+    FOREIGN KEY (enrollment_id) REFERENCES enrollments(id)
+);
+
+CREATE TABLE marks (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    enrollment_id BIGINT UNSIGNED NOT NULL,
+    exam_id INT UNSIGNED NOT NULL,
+    subject_id INT UNSIGNED NOT NULL,
+    score DECIMAL(5,2) NOT NULL,
+    UNIQUE KEY uq_mark (enrollment_id, exam_id, subject_id)
+);</code></pre>
+                                                                    </section>
+                                    <section>
+                        <h2>5. Let the database enforce the rules</h2>
+                                                    <p>Application code gets bypassed by scripts, imports and future developers. Put the rules that must never be broken in the schema:</p>
+                                                                            <ul>
+                                                                    <li>Foreign keys so a mark can never point at a deleted enrollment</li>
+                                                                    <li>Unique keys for natural duplicates (admission number, one attendance row per day)</li>
+                                                                    <li>NOT NULL on columns the business cannot live without</li>
+                                                                    <li>ENUM or lookup tables for fixed sets such as attendance status</li>
+                                                                    <li>A deleted_at column (soft delete) for records that must stay auditable</li>
+                                                            </ul>
+                                                                                            </section>
+                                    <section>
+                        <h2>6. Index for the queries the school really runs</h2>
+                                                    <p>Do not add indexes everywhere. List the queries people run daily, such as &quot;attendance for section 8A this month&quot; or &quot;all marks for one student this year&quot;, then check each with EXPLAIN.</p>
+                                                    <p>A composite index that matches the filter and sort order usually turns a full table scan into a short range lookup. The unique keys above already cover the lookups by enrollment. For month views, an index on the date helps:</p>
+                                                                                                    <pre style="overflow-x:auto;padding:1rem;border-radius:var(--radius);background:var(--bg-light);border:1px solid var(--border);font-size:.85rem;line-height:1.5"><code>CREATE INDEX idx_attendance_day ON attendance (attended_on, status);
+
+EXPLAIN SELECT status, COUNT(*)
+FROM attendance
+WHERE attended_on BETWEEN &#039;2026-04-01&#039; AND &#039;2026-04-30&#039;
+GROUP BY status;</code></pre>
+                                                                            <p>If EXPLAIN shows type = ALL on a big table, the query is reading every row and needs an index or a rewrite.</p>
+                                            </section>
+                                    <section>
+                        <h2>7. Put it in migrations</h2>
+                                                    <p>In Laravel, write each table as a migration so every developer and every environment gets the same schema. Foreign keys and unique constraints are one line each, and rolling back is safe because every migration has a down method.</p>
+                                                                                                    <pre style="overflow-x:auto;padding:1rem;border-radius:var(--radius);background:var(--bg-light);border:1px solid var(--border);font-size:.85rem;line-height:1.5"><code>Schema::create(&#039;enrollments&#039;, function (Blueprint $table) {
+    $table-&gt;id();
+    $table-&gt;foreignId(&#039;student_id&#039;)-&gt;constrained();
+    $table-&gt;foreignId(&#039;section_id&#039;)-&gt;constrained();
+    $table-&gt;foreignId(&#039;academic_year_id&#039;)-&gt;constrained();
+    $table-&gt;unsignedInteger(&#039;roll_no&#039;)-&gt;nullable();
+    $table-&gt;unique([&#039;student_id&#039;, &#039;academic_year_id&#039;]);
+});</code></pre>
+                                                                    </section>
+                                    <section>
+                        <h2>Checklist before you build the screens</h2>
+                                                                            <ul>
+                                                                    <li>Every entity has a primary key and every relationship has a foreign key</li>
+                                                                    <li>Enrollment, not the student row, holds the class for a given year</li>
+                                                                    <li>Duplicates are blocked by unique keys, not just validation</li>
+                                                                    <li>The five most common queries have been checked with EXPLAIN</li>
+                                                                    <li>Schema changes live in migrations, never in manual SQL on the server</li>
+                                                            </ul>
+                                                                                                    <p>If you are planning a school management system and want help with the database design or the API on top of it, see my database design services or get in touch through the contact page.</p>
+                                            </section>
+                            </article>
+
+                            <h2 class="section-title" style="font-size:1.2rem">Related stack</h2>
+                <div class="chip-row" style="margin:.75rem 0 1.5rem">
+                                                                                                <a href="https://madhusudantimalsina.com.np/stack/mysql/" class="chip" >
+        MySQL
+            </a>
+                                                                                                                        <a href="https://madhusudantimalsina.com.np/stack/postgresql/" class="chip" >
+        PostgreSQL
+            </a>
+                                                                                                                        <a href="https://madhusudantimalsina.com.np/stack/laravel/" class="chip" >
+        Laravel
+            </a>
+                                                                                                                        <a href="https://madhusudantimalsina.com.np/stack/sql/" class="chip" >
+        SQL
+            </a>
+                                                            </div>
+            
+            
+            <div class="about-actions">
+                <a
+        href="https://madhusudantimalsina.com.np/services/database-design-and-development/"
+        class="btn btn--primary"
+            >Database design services</a>
+                <a
+        href="https://madhusudantimalsina.com.np/blog/"
+        class="btn btn--ghost-dark"
+            >All articles</a>
+                <a
+        href="https://madhusudantimalsina.com.np/contact/"
+        class="btn btn--ghost-dark"
+            >Hire a PHP developer</a>
+            </div>
+        </div>
+    </section>
+    </main>
+    <footer class="site-footer" role="contentinfo">
+    <div class="site-footer__top">
+        <a href="https://madhusudantimalsina.com.np" class="site-footer__brand">
+            <img
+                class="brand__logo brand__logo--full"
+                src="https://madhusudantimalsina.com.np/images/logo/logo-light.svg"
+                alt="Madhusudan Timalsina"
+                width="320"
+                height="56"
+            >
+        </a>
+        <div class="site-footer__contact">
+                            <a class="site-footer__contact-item" href="https://wa.me/madhusudantimalsina" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11 11 0 0 0 2.1 17.8L1 23l5.3-1.1A11 11 0 1 0 20.5 3.5zM12 20.2a9.1 9.1 0 0 1-4.6-1.3l-.3-.2-3.2.7.7-3.1-.2-.3A9.1 9.1 0 1 1 12 20.2zm5.2-6.8c-.3-.1-1.7-.8-1.9-.9s-.5-.1-.6.1-.7.9-.9 1.1-.3.2-.6.1a7.4 7.4 0 0 1-2.2-1.4 8.2 8.2 0 0 1-1.5-1.9c-.2-.3 0-.4.1-.6l.4-.5.3-.4c.1-.2 0-.3 0-.5l-.9-2.1c-.2-.6-.5-.5-.6-.5h-.5c-.2 0-.5.1-.7.3s-1 1-1 2.4 1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 1.8.7 2.2.7 3 .6.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4 0-.1-.3-.2-.6-.4z"/></svg>
+                    Chat on WhatsApp
+                </a>
+                        <a class="site-footer__contact-item" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=timmadh@gmail.com" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                timmadh@gmail.com
+            </a>
+            <span class="site-footer__contact-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                Lalitpur, Nepal
+            </span>
+        </div>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+        <a href="https://madhusudantimalsina.com.np">Home</a>
+        <a href="https://madhusudantimalsina.com.np/about/">About</a>
+        <a href="https://madhusudantimalsina.com.np/services/">Services</a>
+        <a href="https://madhusudantimalsina.com.np/projects/">Projects</a>
+        <a href="https://madhusudantimalsina.com.np/skills/">Tech Stack</a>
+        <a href="https://madhusudantimalsina.com.np/blog/">Blog</a>
+        <a href="https://madhusudantimalsina.com.np/contact/">Contact</a>
+    </nav>
+    <div class="site-footer__bottom">
+        <div class="container site-footer__bottom-inner">
+            <p>© 2026 Madhusudan Timalsina. All Rights Reserved.</p>
+            <div class="footer-socials">
+                                    <a href="https://www.linkedin.com/in/madhusudan-timalsina-75a910183/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.7H3.8V20h3.1V8.7zM5.4 4A1.8 1.8 0 1 0 5.4 7.6 1.8 1.8 0 0 0 5.4 4zM20.2 20h-3.1v-5.5c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V20H10V8.7h3v1.5h.1c.4-.8 1.5-1.7 3-1.7 3.2 0 3.8 2.1 3.8 4.9V20z"/></svg>
+                    </a>
+                                                    <a href="https://github.com/itsmemadhusudan" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.2-3.4-1.2-.5-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 3 .8.1-.7.4-1.1.7-1.4-2.3-.3-4.7-1.1-4.7-5a3.9 3.9 0 0 1 1-2.7c-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.7 9.7 0 0 1 5 0c2-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.7 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>
+                    </a>
+                                <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=timmadh@gmail.com" target="_blank" rel="noopener noreferrer" aria-label="Email">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                </a>
+            </div>
+        </div>
+    </div>
+</footer>
+    <button type="button" class="back-top" data-back-top aria-label="Back to top">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+    </button>
+    <div class="search-overlay" data-search-overlay hidden>
+        <div class="search-overlay__box" role="dialog" aria-modal="true" aria-label="Search">
+            <label class="sr-only" for="site-search">Search</label>
+            <input id="site-search" type="search" placeholder="Search pages, skills, projects…" autocomplete="off">
+        </div>
+    </div>
+    </body>
+</html>

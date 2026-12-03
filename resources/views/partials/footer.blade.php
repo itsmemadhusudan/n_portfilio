@@ -26,6 +26,15 @@
             </span>
         </div>
     </div>
+    <nav class="footer-nav" aria-label="Footer">
+        <a href="{{ route('home') }}">Home</a>
+        <a href="{{ route('about') }}">About</a>
+        <a href="{{ route('services') }}">Services</a>
+        <a href="{{ route('projects') }}">Projects</a>
+        <a href="{{ route('skills') }}">Tech Stack</a>
+        <a href="{{ route('blog') }}">Blog</a>
+        <a href="{{ route('contact') }}">Contact</a>
+    </nav>
     <div class="site-footer__bottom">
         <div class="container site-footer__bottom-inner">
             <p>© {{ date('Y') }} {{ $portfolio['full_name'] }}. All Rights Reserved.</p>

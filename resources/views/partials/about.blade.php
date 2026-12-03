@@ -43,17 +43,12 @@
             </div>
             <div class="about-actions">
                 <a href="{{ route('contact') }}" class="btn btn--dark">Hire me</a>
-                @if (! empty($portfolio['cv']))
-                    <a href="{{ asset(ltrim($portfolio['cv'], '/')) }}" class="btn btn--accent" download>Download CV</a>
-                @else
-                    <a href="{{ route('contact') }}" class="btn btn--accent">Download CV</a>
-                @endif
             </div>
         </div>
         <div class="about-photo reveal">
             <img
-                src="{{ asset(ltrim($portfolio['about_photo'] ?? '/images/madhusudan2.png', '/')) }}"
-                alt="Portrait of {{ $portfolio['full_name'] }}"
+                src="{{ asset(ltrim($portfolio['home_about_photo'] ?? $portfolio['about_photo'] ?? '/images/madhusudan2.webp', '/')) }}"
+                alt="Portrait of {{ $portfolio['full_name'] }}, PHP and backend developer in Lalitpur, Nepal"
                 width="420"
                 height="560"
                 loading="lazy"

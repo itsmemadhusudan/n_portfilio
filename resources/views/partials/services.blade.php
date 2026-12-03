@@ -18,17 +18,20 @@
                     <article class="service-item reveal" style="--reveal-delay: {{ min($i, 5) * 60 }}ms">
                         <div class="service-item__icon" aria-hidden="true">{!! $serviceIcons[$i % count($serviceIcons)] !!}</div>
                         <div>
-                            <h3>{{ $service['title'] }}</h3>
+                            <h3><a href="{{ route('services.show', $service['slug']) }}">{{ $service['title'] }}</a></h3>
                             <p>{{ $service['desc'] }}</p>
                         </div>
                     </article>
                 @endforeach
             </div>
+            <p class="reveal" style="margin-top:1.5rem">
+                <a href="{{ route('services') }}" class="btn btn--primary">View all services</a>
+            </p>
         </div>
-        <div class="services-photo reveal" style="--reveal-delay: 120ms">
+        <div class="services-photo">
             <img
-                src="{{ asset(ltrim($portfolio['photo_cutout'] ?? $portfolio['photo'] ?? '/images/portrait.jpg', '/')) }}"
-                alt="{{ $portfolio['full_name'] }} at work"
+                src="{{ asset(ltrim($portfolio['services_photo'] ?? $portfolio['photo_cutout'] ?? $portfolio['photo'] ?? '/images/portrait.jpg', '/')) }}"
+                alt="{{ $portfolio['full_name'] }}, PHP and backend developer, working on web applications in Nepal"
                 width="360"
                 height="480"
                 loading="lazy"

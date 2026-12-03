@@ -31,6 +31,13 @@
                 </div>
             </div>
 
+            @if (! empty($project['database']))
+                <div class="ui-card" style="margin-bottom:1.5rem">
+                    <p class="eyebrow">Database design</p>
+                    <p>{{ $project['database'] }}</p>
+                </div>
+            @endif
+
             <div class="ui-card prose-block" style="margin-bottom:1.5rem">
                 <p>{{ $project['long_desc'] ?? $project['desc'] }}</p>
                 @if (! empty($project['highlights']))
@@ -55,6 +62,15 @@
                     @endif
                 @endforeach
             </div>
+
+            @if (! empty($relatedServices))
+                <h2 class="section-title" style="font-size:1.35rem">Related services</h2>
+                <div class="chip-row" style="margin: .85rem 0 1.5rem">
+                    @foreach ($relatedServices as $related)
+                        <a class="chip" href="{{ route('services.show', $related['slug']) }}">{{ $related['title'] }}</a>
+                    @endforeach
+                </div>
+            @endif
 
             <div class="about-actions">
                 <x-button :href="route('projects')" variant="ghost">All projects</x-button>

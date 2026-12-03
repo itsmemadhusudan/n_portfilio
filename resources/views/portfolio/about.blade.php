@@ -34,11 +34,12 @@
             </div>
             <div class="about-photo reveal">
                 <img
-                    src="{{ asset(ltrim($portfolio['about_photo'] ?? '/images/madhusudan2.png', '/')) }}"
-                    alt="{{ $portfolio['full_name'] }}"
+                    src="{{ asset(ltrim($portfolio['about_photo'] ?? '/images/madhusudan2.webp', '/')) }}"
+                    alt="Portrait of {{ $portfolio['full_name'] }}, PHP and backend developer in Lalitpur, Nepal"
                     width="420"
                     height="560"
                     loading="lazy"
+                    decoding="async"
                 >
             </div>
         </div>

@@ -592,9 +592,10 @@ html.dark .nav-item__menu {
     position: absolute;
     inset: 0;
     pointer-events: none;
+    /* Dark teal fades in from the left so the text stays readable and the photo shows on the right. */
     background:
-        linear-gradient(105deg, rgba(10, 43, 48, 0.92) 0%, rgba(18, 71, 74, 0.78) 48%, rgba(18, 71, 74, 0.55) 100%),
-        url('/images/bgimage.webp') right center / cover no-repeat;
+        linear-gradient(100deg, rgba(10, 43, 48, 0.9) 0%, rgba(18, 71, 74, 0.45) 45%, rgba(18, 71, 74, 0.1) 100%),
+        url('/images/bgimage.webp') center 25% / cover no-repeat;
 }
 
 .hero__glow {
@@ -641,22 +642,26 @@ html.dark .nav-item__menu {
     z-index: 2;
 }
 
+.hero__heading {
+    margin: 0 0 1.1rem;
+}
+
 .hero__hello {
-    margin: 0 0 0.35rem;
+    display: block;
+    margin: 0 0 0.5rem;
     font-size: 1.15rem;
     font-weight: 500;
     color: rgba(255, 255, 255, 0.92);
 }
 
 .hero__role {
-    margin: 0 0 1.1rem;
-    font-size: clamp(3rem, 7vw, 5.2rem);
+    display: block;
+    margin: 0;
+    font-size: clamp(2.2rem, 5.2vw, 3.6rem);
     font-weight: 700;
-    line-height: 0.95;
+    line-height: 1.05;
     letter-spacing: -0.02em;
-    color: transparent;
-    -webkit-text-stroke: 2px #fff;
-    text-stroke: 2px #fff;
+    color: #fff;
 }
 
 .hero__desc {
@@ -865,21 +870,28 @@ html.dark .nav-item__menu {
 }
 
 /* ---------- Services ---------- */
+/* Tailwind's container utility caps width at 768px between 768-1023px; let this section use the full container width. */
+.services-layout.container {
+    max-width: var(--container);
+}
+
 .services-layout {
     display: grid;
     gap: 2.5rem;
-    align-items: center;
+    align-items: start;
 }
 
 @media (min-width: 992px) {
     .services-layout {
-        grid-template-columns: 1.2fr 0.8fr;
+        grid-template-columns: minmax(0, 1fr) 300px;
+        gap: 3.5rem;
     }
 }
 
 .services-grid {
     display: grid;
-    gap: 1.5rem 1.75rem;
+    gap: 1.75rem 2rem;
+    margin-top: 2rem;
 }
 
 @media (min-width: 768px) {
@@ -929,12 +941,17 @@ html.dark .nav-item__menu {
     .services-photo {
         display: flex;
         justify-content: center;
+        align-items: flex-start;
     }
 
     .services-photo img {
-        width: min(100%, 360px);
-        object-fit: contain;
-        filter: drop-shadow(0 16px 30px rgba(0, 0, 0, 0.18));
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 3 / 4;
+        object-fit: cover;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow-soft);
     }
 }
 
@@ -1190,6 +1207,23 @@ html.dark .work-card__tag {
 .site-footer__contact-item svg {
     width: 16px;
     height: 16px;
+    color: var(--accent);
+}
+
+.footer-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 1.5rem;
+    padding: 0 1rem 2rem;
+    font-size: 0.92rem;
+}
+
+.footer-nav a {
+    color: rgba(255, 255, 255, 0.86);
+}
+
+.footer-nav a:hover {
     color: var(--accent);
 }
 
@@ -1647,4 +1681,10 @@ html.dark .stack-card__tag {
 
 .ui-card a:hover {
     color: var(--primary-dark);
+}
+
+/* Keep primary buttons inside cards readable: white label on green, not green on green */
+.ui-card a.btn--primary,
+.ui-card a.btn--primary:hover {
+    color: #fff;
 }

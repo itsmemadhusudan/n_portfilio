@@ -9,13 +9,18 @@ npm run build
 php artisan site:export --base=https://madhusudantimalsina.com.np
 ```
 
-Commit the updated `docs/` folder and push. GitHub Pages should serve from branch `main`, folder `/docs`.
+Run `vendor/bin/pint` and `php artisan test` first (CI fails the push otherwise), then commit the updated `docs/` folder and push. GitHub Pages should serve from branch `main`, folder `/docs`.
 
 The export writes:
 
-- Core pages: `/`, `/about`, `/skills`, `/projects`, `/education`, `/contact`
+- Core pages: `/`, `/about/`, `/services/`, `/skills/`, `/projects/`, `/blog/`, `/education/`, `/contact/`
+- Service pages: `/services/{slug}/`
 - Project case studies: `/projects/{slug}/`
+- Blog posts (published ones from `config/blog.php`): `/blog/{slug}/`
 - Stack pages: `/stack/{slug}/`
+- `404.html` (noindex), `sitemap.xml` and `robots.txt`, both generated from the routes and config
+
+GitHub Pages serves directories, so the export turns on `seo.trailing_slash`: canonical URLs, JSON-LD, internal links and the sitemap all use the trailing-slash form (`/about/`). Do not hand-edit `docs/`; it is rebuilt on every export.
 
 Contact form stays visible on GitHub Pages and posts through [FormSubmit](https://formsubmit.co) to `timmadh@gmail.com` (no PHP on Pages). The first submission sends an activation email — open it and click **Activate Form** once.
 

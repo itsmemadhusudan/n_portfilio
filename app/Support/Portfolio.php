@@ -9,6 +9,79 @@ class Portfolio
         return config('portfolio', []);
     }
 
+    public static function siteUrl(): string
+    {
+        return rtrim((string) (config('portfolio.seo.site_url') ?: config('app.url')), '/');
+    }
+
+    /**
+     * Absolute canonical URL for a path. The static GitHub Pages export serves
+     * directories (/about/), so site:export turns on seo.trailing_slash.
+     */
+    public static function pageUrl(string $path): string
+    {
+        $base = self::siteUrl();
+        $path = trim($path, '/');
+
+        if ($path === '') {
+            return $base.'/';
+        }
+
+        return $base.'/'.$path.(config('portfolio.seo.trailing_slash') ? '/' : '');
+    }
+
+    public static function services(): array
+    {
+        return self::all()['services'] ?? [];
+    }
+
+    public static function service(string $slug): ?array
+    {
+        foreach (self::services() as $service) {
+            if (($service['slug'] ?? '') === $slug) {
+                return $service;
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * Published posts, newest first.
+     */
+    public static function blogPosts(): array
+    {
+        $posts = array_values(array_filter(
+            config('blog.posts', []),
+            fn ($post) => ! empty($post['published'])
+        ));
+        usort($posts, fn ($a, $b) => strcmp($b['date'] ?? '', $a['date'] ?? ''));
+
+        return $posts;
+    }
+
+    public static function blogPost(string $slug): ?array
+    {
+        foreach (self::blogPosts() as $post) {
+            if (($post['slug'] ?? '') === $slug) {
+                return $post;
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * Planned topics that are not published yet (shown as "coming next", never linked or in the sitemap).
+     */
+    public static function blogDrafts(): array
+    {
+        return array_values(array_filter(
+            config('blog.posts', []),
+            fn ($post) => empty($post['published'])
+        ));
+    }
+
     public static function skills(): array
     {
         $skills = self::all()['skills'] ?? [];
