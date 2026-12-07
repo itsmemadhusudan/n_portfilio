@@ -592,10 +592,11 @@ html.dark .nav-item__menu {
     position: absolute;
     inset: 0;
     pointer-events: none;
-    /* Dark teal fades in from the left so the text stays readable and the photo shows on the right. */
+    /* Atmospheric teal field only — portrait belongs in .hero-photo, not as a full-bleed face. */
     background:
-        linear-gradient(100deg, rgba(10, 43, 48, 0.9) 0%, rgba(18, 71, 74, 0.45) 45%, rgba(18, 71, 74, 0.1) 100%),
-        url('/images/bgimage.webp') center 25% / cover no-repeat;
+        radial-gradient(ellipse 70% 55% at 78% 42%, rgba(0, 197, 105, 0.14) 0%, transparent 58%),
+        radial-gradient(ellipse 55% 45% at 12% 80%, rgba(18, 71, 74, 0.55) 0%, transparent 60%),
+        linear-gradient(135deg, #071f23 0%, #0a2b30 42%, #123033 72%, #0f3a3f 100%);
 }
 
 .hero__glow {

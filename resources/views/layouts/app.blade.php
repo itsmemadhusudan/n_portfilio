@@ -18,7 +18,6 @@
     </script>
     @if ($pageKey === 'home')
         <link rel="preload" as="image" href="{{ asset(ltrim(config('portfolio.hero_photo', '/images/hero-new.jpeg'), '/')) }}" type="image/jpeg" fetchpriority="high">
-        <link rel="preload" as="image" href="{{ asset('images/bgimage.webp') }}" type="image/webp">
     @endif
     <title>{{ $seo['title'] }}</title>
     <meta name="description" content="{{ $seo['description'] }}">
