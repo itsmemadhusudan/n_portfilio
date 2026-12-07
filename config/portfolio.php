@@ -63,7 +63,10 @@ return [
     'backend_stack' => ['Laravel', 'Node.js', 'Python', 'React', 'Vue.js', 'REST APIs', 'PostgreSQL', 'MySQL', 'MongoDB'],
     'hero_tech' => ['php', 'laravel', 'react', 'vue', 'python', 'nodejs', 'nextjs'],
     'about_title' => 'PHP & Backend Developer',
-    'about_intro' => 'I am Madhusudan Timalsina (ssmartsarks), a PHP and backend developer from Nepal. I work as a developer at Smart Sarks in Lalitpur, building Laravel web applications, REST APIs and databases for production products, and I take selective freelance backend work for clients in Kathmandu and remote teams. My focus is database design, API development and scalable backend architecture with PHP, Laravel, MySQL and PostgreSQL, adding Node.js, React or Vue.js when a project needs them. I am completing my BCIS at Apex College and have built a school management system, a multi-tenant salon platform, a Laravel e-commerce store and a Core PHP book marketplace.',
+    'about_intro' => [
+        'I am Madhusudan Timalsina (ssmartsarks), a PHP and backend developer from Nepal. I work as a developer at Smart Sarks in Lalitpur, building Laravel web applications, REST APIs and databases for production products, and I take selective freelance backend work for clients in Kathmandu and remote teams.',
+        'My focus is database design, API development and scalable backend architecture with PHP, Laravel, MySQL and PostgreSQL, adding Node.js, React or Vue.js when a project needs them. I am completing my BCIS at Apex College and have built a school management system, a multi-tenant salon platform, a Laravel e-commerce store and a Core PHP book marketplace.',
+    ],
     'about_story' => [
         'I am a PHP and backend developer at Smart Sarks, where I contribute to production systems, REST API development, database design, authentication and authorization and feature delivery that keep products reliable as they grow.',
         'My foundation comes from BCIS studies at Apex College and hands-on builds across book trading, e-commerce development, food discovery and fitness tracking. Those projects sharpened how I approach data modeling, REST API development, responsive web design and shipping under real deadlines.',
@@ -716,7 +719,6 @@ return [
     ],
     'header_nav' => [
         ['label' => 'Home', 'type' => 'route', 'route' => 'home'],
-        ['label' => 'About', 'type' => 'anchor', 'href' => '/#about', 'route' => 'about'],
         ['label' => 'Services', 'type' => 'route', 'route' => 'services'],
         [
             'label' => 'Stack',
@@ -740,7 +742,6 @@ return [
                 ['label' => 'About', 'route' => 'about'],
             ],
         ],
-        ['label' => 'Contact', 'type' => 'route', 'route' => 'contact'],
     ],
     'contact' => [
         'title' => 'Let’s build something together.',

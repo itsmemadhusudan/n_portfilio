@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('content')
-    <x-page-header eyebrow="About" :title="$seo['h1']" :subtitle="$portfolio['about_intro']" />
+    <x-page-header eyebrow="About" :title="$seo['h1']" :subtitle="is_array($portfolio['about_intro'] ?? null) ? implode(' ', $portfolio['about_intro']) : ($portfolio['about_intro'] ?? '')" />
 
     <section class="page-body">
         <div class="container about-grid">

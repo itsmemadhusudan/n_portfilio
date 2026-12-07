@@ -42,11 +42,14 @@ class PortfolioPagesTest extends TestCase
     public function test_home_intro_is_substantial_text(): void
     {
         $intro = config('portfolio.about_intro');
+        $introText = is_array($intro) ? implode(' ', $intro) : $intro;
 
-        $this->assertGreaterThanOrEqual(100, str_word_count($intro));
-        $this->assertLessThanOrEqual(150, str_word_count($intro));
+        $this->assertIsArray($intro);
+        $this->assertCount(2, $intro);
+        $this->assertGreaterThanOrEqual(100, str_word_count($introText));
+        $this->assertLessThanOrEqual(150, str_word_count($introText));
         foreach (['Madhusudan Timalsina', 'Nepal', 'PHP', 'backend', 'database design', 'Laravel', 'MySQL'] as $word) {
-            $this->assertStringContainsString($word, $intro);
+            $this->assertStringContainsString($word, $introText);
         }
     }
 
@@ -248,14 +251,14 @@ class PortfolioPagesTest extends TestCase
         $this->get('/stack/does-not-exist')->assertNotFound();
     }
 
-    public function test_skills_page_renders_tabs(): void
+    public function test_skills_page_renders_stack(): void
     {
         $response = $this->get('/skills');
 
         $response->assertOk();
         $response->assertSee('Technology Stack', false);
         $response->assertSee('Frontend Technologies', false);
-        $response->assertSee('stackDirectory(', false);
+        $response->assertDontSee('Search technology by name', false);
         $response->assertSee('Docker', false);
         $response->assertSee('Google Cloud Platform (GCP)', false);
         $response->assertDontSee('Kubernetes', false);
