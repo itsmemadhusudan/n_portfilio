@@ -177,9 +177,8 @@
     @if ($usingViteDev)
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     @else
-        <style>{!! file_get_contents(resource_path('css/critical.css')) !!}</style>
-        <link rel="preload" as="style" href="{{ Vite::asset('resources/css/app.css') }}" onload="this.onload=null;this.rel='stylesheet'">
-        <noscript><link rel="stylesheet" href="{{ Vite::asset('resources/css/app.css') }}"></noscript>
+        {{-- Blocking stylesheet prevents FOUC on first visit / cold cache. --}}
+        <link rel="stylesheet" href="{{ Vite::asset('resources/css/app.css') }}">
         @vite(['resources/js/app.js'])
     @endif
 </head>
