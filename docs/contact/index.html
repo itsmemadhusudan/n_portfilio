@@ -64,7 +64,7 @@
 
     
                 
-        <link rel="stylesheet" href="https://madhusudantimalsina.com.np/build/assets/app-Db0PHJzx.css">
+        <link rel="stylesheet" href="https://madhusudantimalsina.com.np/build/assets/app-4X0uivZp.css">
         <link rel="modulepreload" as="script" href="https://madhusudantimalsina.com.np/build/assets/app-Dm8TWmyu.js" /><script type="module" src="https://madhusudantimalsina.com.np/build/assets/app-Dm8TWmyu.js"></script>    </head>
 <body data-page="contact">
     <a href="#main-content" class="sr-only focus:not-sr-only">Skip to content</a>
@@ -123,111 +123,146 @@
             </div>
 </section>
 
-    <section class="page-body">
-        <div class="container" style="display:grid;gap:1.5rem">
-                            <div class="ui-card">
-                    <h2 class="section-title" style="font-size:1.35rem">Send a message</h2>
-                    <p class="muted" style="margin-bottom:1.25rem">Tell me about your project or question. You’ll get a confirmation email and I’ll reply from my inbox within 24-48 hours.</p>
-
-                                            
-                        <form
-                            id="contact-form"
-                            action="https://formsubmit.co/ajax/timmadh@gmail.com"
-                            method="POST"
-                            class="contact-form"
-                            novalidate
-                            x-data="contactForm(JSON.parse('{\u0022static\u0022:true,\u0022endpoint\u0022:\u0022https:\\\/\\\/formsubmit.co\\\/ajax\\\/timmadh@gmail.com\u0022,\u0022success\u0022:\u0022Thanks. Your message is on its way. Check your inbox for a confirmation email.\u0022,\u0022autoresponse\u0022:\u0022Thanks for getting in touch.\\n\\nI have received your message and will reply within 24-48 hours.\\n\\nBest regards,\\nMadhusudan Timalsina\\nBackend Developer\\nLalitpur, Nepal\\nhttps:\\\/\\\/madhusudantimalsina.com.np\u0022}'))"
-                            @submit.prevent="submit"
-                        >
-                            
-                            <div class="contact-form__honeypot" aria-hidden="true">
-                                <label for="website">Website</label>
-                                <input type="text" id="website" name="_gotcha" tabindex="-1" autocomplete="off" value="">
-                            </div>
-
-                            <label>
-                                Name
-                                <input type="text" name="name" value="" required maxlength="120" autocomplete="name" placeholder="Your name" x-model="name">
-                                                            </label>
-
-                            <label>
-                                Email
-                                <input type="email" name="email" value="" required maxlength="255" autocomplete="email" placeholder="you@example.com" x-model="email">
-                                                            </label>
-
-                            <label>
-                                Subject <span class="muted">(optional)</span>
-                                <input type="text" name="subject" value="" maxlength="160" placeholder="What's your subject?" x-model="subject">
-                            </label>
-
-                            <label>
-                                Message
-                                <textarea name="message" rows="5" required maxlength="5000" placeholder="What are you building and how can I help?" x-model="message"></textarea>
-                                                            </label>
-
-                            <div>
-                                <div class="cf-turnstile" data-sitekey="0x4AAAAAAFXRmG-DdwRA9r-2" data-theme="auto" data-size="flexible" data-callback="onTurnstileSuccess"></div>
-                                                                <p class="contact-form__error" x-show="captchaError" x-cloak x-text="captchaError"></p>
-                            </div>
-
-                            <p class="contact-alert contact-alert--success" x-show="done" x-cloak x-text="successMessage"></p>
-                            <p class="contact-alert contact-alert--error" x-show="error" x-cloak x-text="error"></p>
-
-                            <div x-show="!done">
-                                <button type="submit" class="btn btn--primary" :disabled="sending" :aria-busy="sending">
-                                    <span x-show="!sending">Send message</span>
-                                    <span x-cloak x-show="sending">Sending…</span>
-                                </button>
-                                <p class="muted" style="margin-top:.75rem;font-size:.9rem">Confirmation goes to your inbox · reply within 24-48 hours</p>
-                            </div>
-                        </form>
-                                    </div>
-            
-            <div class="card-grid">
-                <div class="ui-card">
-                    <p class="eyebrow">Reach me directly</p>
-                    <p><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=timmadh@gmail.com">timmadh@gmail.com</a></p>
-                                            <p style="margin-top:.5rem"><a href="https://wa.me/madhusudantimalsina" target="_blank" rel="noopener noreferrer">WhatsApp</a></p>
-                                        <p style="margin-top:.5rem"><a href="https://www.linkedin.com/in/madhusudan-timalsina-75a910183/" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
+    <section class="page-body contact-page">
+        <div class="container contact-page__layout">
+            <aside class="contact-page__aside">
+                <div class="contact-page__panel">
+                    <h2 class="contact-page__heading">Reach me directly</h2>
+                    <ul class="contact-page__channels">
+                        <li>
+                            <span class="contact-page__label">Email</span>
+                            <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=timmadh@gmail.com">timmadh@gmail.com</a>
+                        </li>
+                                                    <li>
+                                <span class="contact-page__label">WhatsApp</span>
+                                <a href="https://wa.me/madhusudantimalsina" target="_blank" rel="noopener noreferrer">@madhusudantimalsina</a>
+                            </li>
+                                                                            <li>
+                                <span class="contact-page__label">LinkedIn</span>
+                                <a href="https://www.linkedin.com/in/madhusudan-timalsina-75a910183/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a>
+                            </li>
+                                                                            <li>
+                                <span class="contact-page__label">GitHub</span>
+                                <a href="https://github.com/itsmemadhusudan" target="_blank" rel="noopener noreferrer">View GitHub</a>
+                            </li>
+                                                <li>
+                            <span class="contact-page__label">Based in</span>
+                            <span>Lalitpur, Nepal</span>
+                        </li>
+                    </ul>
                 </div>
-                <div class="ui-card">
-                    <p class="eyebrow">Since last year</p>
-                    <h3>Developer</h3>
-                    <p style="color:var(--primary)">Smart Sarks · Lalitpur, Nepal</p>
-                    <p style="margin-top:.75rem">Working as a developer at Smart Sarks since last year. Still available for hire for freelance and remote developer conversations, usually respond within 24-48 hours.</p>
-                </div>
-            </div>
 
-                            <div>
-                    <h2 class="section-title" style="font-size:1.35rem;margin-bottom:1rem">Frequently asked questions</h2>
-                    <div class="card-grid">
-                                                    <div class="ui-card">
-                                <h3>What does a PHP and backend developer do?</h3>
-                                <p>A backend developer builds the server side of a product: data models, REST APIs, authentication and business rules. Madhusudan Timalsina delivers PHP and Laravel web applications, REST API development, MySQL and PostgreSQL database design and secure authentication, with React or Vue interfaces when needed.</p>
-                            </div>
-                                                    <div class="ui-card">
-                                <h3>How to hire a PHP or Laravel developer in Nepal?</h3>
-                                <p>Share your scope, timeline and stack needs via the contact form, email or LinkedIn. Madhusudan is a PHP and Laravel developer in Nepal available for hire for selective freelance and remote work alongside his Smart Sarks role.</p>
-                            </div>
-                                                    <div class="ui-card">
-                                <h3>What is the best stack for web development on this portfolio?</h3>
-                                <p>Projects here commonly use PHP and Laravel with MySQL or PostgreSQL and JavaScript stacks such as React, Vue.js, Next.js and Node.js. The right stack depends on the product, but these tools cover most custom web development needs.</p>
-                            </div>
-                                                    <div class="ui-card">
-                                <h3>Is Madhusudan available for freelance or remote developer work?</h3>
-                                <p>Yes. He is a freelance developer and remote developer from Nepal who takes selective work for Laravel features, React or Vue UI, API integration, database design and related web development.</p>
-                            </div>
-                                                    <div class="ui-card">
-                                <h3>Where is Madhusudan Timalsina based?</h3>
-                                <p>Madhusudan is a PHP and backend developer in Lalitpur, Nepal, serving Kathmandu and open to remote engagements.</p>
-                            </div>
-                                                    <div class="ui-card">
-                                <h3>How can I contact Madhusudan Timalsina?</h3>
-                                <p>Email timmadh@gmail.com, WhatsApp, LinkedIn or the hire form on this developer portfolio website.</p>
-                            </div>
-                                            </div>
-                </div>
+                                    <div class="contact-page__panel">
+                        <p class="eyebrow">Currently working</p>
+                        <h3 class="contact-page__role">Developer</h3>
+                        <p class="contact-page__company">Smart Sarks · Since last year</p>
+                        <p class="muted">Working as a developer at Smart Sarks since last year. Still available for hire for freelance and remote developer conversations, usually respond within 24-48 hours.</p>
                     </div>
+                
+                                    <div class="contact-page__panel">
+                        <h2 class="contact-page__heading">Good fits</h2>
+                        <ul class="contact-page__topics">
+                                                            <li>REST API development and Laravel applications</li>
+                                                            <li>React / Vue frontend development for existing APIs</li>
+                                                            <li>Database design for a new product</li>
+                                                            <li>Authentication and authorization, CRUD modules and admin tools</li>
+                                                            <li>Freelance web development alongside current work</li>
+                                                    </ul>
+                    </div>
+                            </aside>
+
+            <div class="contact-page__main">
+                                    <div class="contact-page__form-shell">
+                        <h2 class="section-title" style="font-size:1.35rem">Send a message</h2>
+                        <p class="muted" style="margin:0.5rem 0 1.35rem">Tell me about your project or question. You’ll get a confirmation email and I’ll reply from my inbox within 24-48 hours.</p>
+
+                                                    
+                            <form
+                                id="contact-form"
+                                action="https://formsubmit.co/ajax/timmadh@gmail.com"
+                                method="POST"
+                                class="contact-form"
+                                novalidate
+                                x-data="contactForm(JSON.parse('{\u0022static\u0022:true,\u0022endpoint\u0022:\u0022https:\\\/\\\/formsubmit.co\\\/ajax\\\/timmadh@gmail.com\u0022,\u0022success\u0022:\u0022Thanks. Your message is on its way. Check your inbox for a confirmation email.\u0022,\u0022autoresponse\u0022:\u0022Thanks for getting in touch.\\n\\nI have received your message and will reply within 24-48 hours.\\n\\nBest regards,\\nMadhusudan Timalsina\\nBackend Developer\\nLalitpur, Nepal\\nhttps:\\\/\\\/madhusudantimalsina.com.np\u0022}'))"
+                                @submit.prevent="submit"
+                            >
+                                
+                                <div class="contact-form__honeypot" aria-hidden="true">
+                                    <label for="website">Website</label>
+                                    <input type="text" id="website" name="_gotcha" tabindex="-1" autocomplete="off" value="">
+                                </div>
+
+                                <div class="contact-form__row">
+                                    <label>
+                                        Name
+                                        <input type="text" name="name" value="" required maxlength="120" autocomplete="name" placeholder="Your name" x-model="name">
+                                                                            </label>
+
+                                    <label>
+                                        Email
+                                        <input type="email" name="email" value="" required maxlength="255" autocomplete="email" placeholder="you@example.com" x-model="email">
+                                                                            </label>
+                                </div>
+
+                                <label>
+                                    Subject <span class="muted">(optional)</span>
+                                    <input type="text" name="subject" value="" maxlength="160" placeholder="What's your subject?" x-model="subject">
+                                </label>
+
+                                <label>
+                                    Message
+                                    <textarea name="message" rows="6" required maxlength="5000" placeholder="What are you building and how can I help?" x-model="message"></textarea>
+                                                                    </label>
+
+                                <div>
+                                    <div class="cf-turnstile" data-sitekey="0x4AAAAAAFXRmG-DdwRA9r-2" data-theme="auto" data-size="flexible" data-callback="onTurnstileSuccess"></div>
+                                                                        <p class="contact-form__error" x-show="captchaError" x-cloak x-text="captchaError"></p>
+                                </div>
+
+                                <p class="contact-alert contact-alert--success" x-show="done" x-cloak x-text="successMessage"></p>
+                                <p class="contact-alert contact-alert--error" x-show="error" x-cloak x-text="error"></p>
+
+                                <div x-show="!done">
+                                    <button type="submit" class="btn btn--primary" :disabled="sending" :aria-busy="sending">
+                                        <span x-show="!sending">Send message</span>
+                                        <span x-cloak x-show="sending">Sending…</span>
+                                    </button>
+                                    <p class="muted contact-form__note">Confirmation goes to your inbox · reply within 24-48 hours</p>
+                                </div>
+                            </form>
+                                            </div>
+                
+                                    <div class="contact-page__faqs">
+                        <h2 class="section-title" style="font-size:1.35rem;margin-bottom:1rem">Frequently asked questions</h2>
+                        <div class="contact-page__faq-list">
+                                                            <details class="contact-page__faq">
+                                    <summary>What does a PHP and backend developer do?</summary>
+                                    <p>A backend developer builds the server side of a product: data models, REST APIs, authentication and business rules. Madhusudan Timalsina delivers PHP and Laravel web applications, REST API development, MySQL and PostgreSQL database design and secure authentication, with React or Vue interfaces when needed.</p>
+                                </details>
+                                                            <details class="contact-page__faq">
+                                    <summary>How to hire a PHP or Laravel developer in Nepal?</summary>
+                                    <p>Share your scope, timeline and stack needs via the contact form, email or LinkedIn. Madhusudan is a PHP and Laravel developer in Nepal available for hire for selective freelance and remote work alongside his Smart Sarks role.</p>
+                                </details>
+                                                            <details class="contact-page__faq">
+                                    <summary>What is the best stack for web development on this portfolio?</summary>
+                                    <p>Projects here commonly use PHP and Laravel with MySQL or PostgreSQL and JavaScript stacks such as React, Vue.js, Next.js and Node.js. The right stack depends on the product, but these tools cover most custom web development needs.</p>
+                                </details>
+                                                            <details class="contact-page__faq">
+                                    <summary>Is Madhusudan available for freelance or remote developer work?</summary>
+                                    <p>Yes. He is a freelance developer and remote developer from Nepal who takes selective work for Laravel features, React or Vue UI, API integration, database design and related web development.</p>
+                                </details>
+                                                            <details class="contact-page__faq">
+                                    <summary>Where is Madhusudan Timalsina based?</summary>
+                                    <p>Madhusudan is a PHP and backend developer in Lalitpur, Nepal, serving Kathmandu and open to remote engagements.</p>
+                                </details>
+                                                            <details class="contact-page__faq">
+                                    <summary>How can I contact Madhusudan Timalsina?</summary>
+                                    <p>Email timmadh@gmail.com, WhatsApp, LinkedIn or the hire form on this developer portfolio website.</p>
+                                </details>
+                                                    </div>
+                    </div>
+                            </div>
+        </div>
     </section>
     </main>
     <footer class="site-footer" role="contentinfo">

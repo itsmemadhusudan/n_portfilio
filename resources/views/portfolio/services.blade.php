@@ -34,7 +34,7 @@
             </div>
 
             <div class="about-actions" style="margin-top:2rem">
-                <x-button :href="route('contact')" variant="primary">Hire a PHP developer</x-button>
+                <x-button :href="route('contact')" variant="primary">Hire</x-button>
                 <x-button :href="route('projects')" variant="ghost">See my projects</x-button>
             </div>
         </div>

@@ -266,7 +266,10 @@ class PortfolioPagesTest extends TestCase
         $response->assertOk();
         $response->assertSee('Technology Stack', false);
         $response->assertSee('Frontend Technologies', false);
+        $response->assertSee('Jump to', false);
+        $response->assertSee('View guide', false);
         $response->assertDontSee('Search technology by name', false);
+        $response->assertDontSee('Key advantage', false);
         $response->assertSee('Docker', false);
         $response->assertSee('Google Cloud Platform (GCP)', false);
         $response->assertDontSee('Kubernetes', false);
