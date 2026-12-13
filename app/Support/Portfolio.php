@@ -354,7 +354,7 @@ class Portfolio
                 ],
                 [
                     'question' => "Where can I see {$name} in your portfolio?",
-                    'answer' => "Scroll to the projects section on this page for work tagged with {$name}, or filter the projects list by this technology.",
+                    'answer' => "Scroll to the projects section on this page for work tagged with {$name}, or browse the case studies page for related portfolio work.",
                 ],
             ],
         ];

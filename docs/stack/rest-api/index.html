@@ -14,6 +14,22 @@
                     document.documentElement.classList.remove('dark');
                 }
             } catch (_) {}
+
+            // Drop legacy filter query strings (?tech=, ?type=) so they don't look like separate pages.
+            try {
+                const url = new URL(window.location.href);
+                let dirty = false;
+                ['tech', 'type', 'category', 'q'].forEach((key) => {
+                    if (url.searchParams.has(key)) {
+                        url.searchParams.delete(key);
+                        dirty = true;
+                    }
+                });
+                if (dirty) {
+                    const clean = url.pathname + (url.search ? url.search : '') + url.hash;
+                    window.history.replaceState(null, '', clean);
+                }
+            } catch (_) {}
         })();
     </script>
         <title>REST API Developer Guide | REST API Development Nepal</title>
@@ -277,13 +293,13 @@
         class="btn btn--primary"
             >Hire for API development</a>
                 <a
-        href="https://madhusudantimalsina.com.np/projects/?tech=rest-api"
+        href="https://madhusudantimalsina.com.np/projects/"
         class="btn btn--ghost-dark"
-            >Filter all projects</a>
+            >View case studies</a>
                 <a
         href="https://madhusudantimalsina.com.np/skills/"
         class="btn btn--ghost-dark"
-            >Back to skills</a>
+            >Back to Tech Stack</a>
             </div>
         </div>
     </section>

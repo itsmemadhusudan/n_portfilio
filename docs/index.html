@@ -14,6 +14,22 @@
                     document.documentElement.classList.remove('dark');
                 }
             } catch (_) {}
+
+            // Drop legacy filter query strings (?tech=, ?type=) so they don't look like separate pages.
+            try {
+                const url = new URL(window.location.href);
+                let dirty = false;
+                ['tech', 'type', 'category', 'q'].forEach((key) => {
+                    if (url.searchParams.has(key)) {
+                        url.searchParams.delete(key);
+                        dirty = true;
+                    }
+                });
+                if (dirty) {
+                    const clean = url.pathname + (url.search ? url.search : '') + url.hash;
+                    window.history.replaceState(null, '', clean);
+                }
+            } catch (_) {}
         })();
     </script>
             <link rel="preload" as="image" href="https://madhusudantimalsina.com.np/images/hero-new.jpeg" type="image/jpeg" fetchpriority="high">

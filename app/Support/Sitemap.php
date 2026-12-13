@@ -70,6 +70,23 @@ class Sitemap
 
     public static function robots(): string
     {
-        return "User-agent: *\nAllow: /\n\nSitemap: ".Portfolio::siteUrl()."/sitemap.xml\n";
+        $sitemap = Portfolio::siteUrl().'/sitemap.xml';
+
+        // Block old filter query URLs (/projects?tech=...) that Soft-404 in Search Console.
+        return implode("\n", [
+            'User-agent: *',
+            'Allow: /',
+            'Disallow: /*?tech=',
+            'Disallow: /*?*tech=',
+            'Disallow: /*?type=',
+            'Disallow: /*?*type=',
+            'Disallow: /*?category=',
+            'Disallow: /*?*category=',
+            'Disallow: /*?q=',
+            'Disallow: /*?*q=',
+            '',
+            'Sitemap: '.$sitemap,
+            '',
+        ]);
     }
 }

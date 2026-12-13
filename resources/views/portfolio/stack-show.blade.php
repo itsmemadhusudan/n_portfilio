@@ -110,8 +110,8 @@
 
             <div class="about-actions" style="margin-top:1.75rem">
                 <x-button :href="route('contact')" variant="primary">{{ $guide['cta_label'] ?? ('Hire a '.$skill['name'].' developer') }}</x-button>
-                <x-button :href="route('projects', ['tech' => $skill['slug']])" variant="ghost">Filter all projects</x-button>
-                <x-button :href="route('skills')" variant="ghost">Back to skills</x-button>
+                <x-button :href="route('projects')" variant="ghost">View case studies</x-button>
+                <x-button :href="route('skills')" variant="ghost">Back to Tech Stack</x-button>
             </div>
         </div>
     </section>

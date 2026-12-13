@@ -1,4 +1,12 @@
 User-agent: *
 Allow: /
+Disallow: /*?tech=
+Disallow: /*?*tech=
+Disallow: /*?type=
+Disallow: /*?*type=
+Disallow: /*?category=
+Disallow: /*?*category=
+Disallow: /*?q=
+Disallow: /*?*q=
 
 Sitemap: https://madhusudantimalsina.com.np/sitemap.xml

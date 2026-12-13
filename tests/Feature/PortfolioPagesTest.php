@@ -154,7 +154,10 @@ class PortfolioPagesTest extends TestCase
 
     public function test_robots_txt_points_to_sitemap(): void
     {
-        $this->assertStringContainsString('Sitemap: https://madhusudantimalsina.com.np/sitemap.xml', Sitemap::robots());
+        $robots = Sitemap::robots();
+
+        $this->assertStringContainsString('Sitemap: https://madhusudantimalsina.com.np/sitemap.xml', $robots);
+        $this->assertStringContainsString('Disallow: /*?tech=', $robots);
     }
 
     public function test_not_found_page_is_noindex(): void
