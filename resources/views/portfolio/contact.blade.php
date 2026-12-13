@@ -72,8 +72,8 @@
                         <h2 class="section-title" style="font-size:1.35rem">{{ $portfolio['contact']['form_title'] }}</h2>
                         <p class="muted" style="margin:0.5rem 0 1.35rem">{{ $portfolio['contact']['form_intro'] }}</p>
 
-                        @if (session('contact_success') || request()->boolean('sent'))
-                            <p class="contact-alert contact-alert--success" role="status">{{ $portfolio['contact']['form_success'] }}</p>
+                        @if (session('contact_success'))
+                            <p class="contact-alert contact-alert--success" role="status">{{ session('contact_success') }}</p>
                         @else
                             @if (session('contact_error'))
                                 <p class="contact-alert contact-alert--error" role="alert">{{ session('contact_error') }}</p>
@@ -90,8 +90,6 @@
                                     'endpoint' => $formAction,
                                     'csrf' => $formStatic ? '' : csrf_token(),
                                     'success' => $portfolio['contact']['form_success'],
-                                    'autoresponse' => $portfolio['contact']['form_autoresponse'] ?? '',
-                                    'next' => $formStatic ? url('/contact').'?sent=1' : '',
                                 ]))"
                                 @submit.prevent="submit"
                             >
@@ -143,7 +141,7 @@
                                         <span x-show="!sending">Send message</span>
                                         <span x-cloak x-show="sending">Sending…</span>
                                     </button>
-                                    <p class="muted contact-form__note">Thank-you email goes to your inbox · reply within 24-48 hours</p>
+                                    <p class="muted contact-form__note">I’ll reply within 24-48 hours</p>
                                 </div>
                             </form>
                         @endif
@@ -182,8 +180,6 @@ document.addEventListener('alpine:init', () => {
         endpoint: config.endpoint,
         csrf: config.csrf || '',
         successMessage: config.success,
-        autoresponse: config.autoresponse || '',
-        nextUrl: config.next || '',
         name: '',
         email: '',
         subject: '',
@@ -229,41 +225,6 @@ document.addEventListener('alpine:init', () => {
                 this.error = 'Sorry. The message could not be sent right now. Please email me directly or try again later.';
             };
 
-            if (this.static) {
-                // Normal FormSubmit POST (not AJAX, not _cc).
-                // _autoresponse sends only the thank-you text to the visitor's email.
-                this.sending = true;
-                const form = document.createElement('form');
-                form.method = 'POST';
-                form.action = this.endpoint;
-                form.style.display = 'none';
-
-                const fields = {
-                    name: snapshot.name,
-                    email: snapshot.email,
-                    subject: snapshot.subject || 'Portfolio contact',
-                    message: snapshot.message,
-                    _subject: 'New portfolio contact from ' + snapshot.name,
-                    _template: 'table',
-                    _replyto: snapshot.email,
-                    _autoresponse: this.autoresponse,
-                    _next: this.nextUrl,
-                    _honey: '',
-                };
-
-                Object.entries(fields).forEach(([key, value]) => {
-                    const input = document.createElement('input');
-                    input.type = 'hidden';
-                    input.name = key;
-                    input.value = value;
-                    form.appendChild(input);
-                });
-
-                document.body.appendChild(form);
-                form.submit();
-                return;
-            }
-
             this.done = true;
             this.sending = false;
             this.name = '';
@@ -271,15 +232,17 @@ document.addEventListener('alpine:init', () => {
             this.subject = '';
             this.message = '';
 
-            fetch(this.endpoint, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    Accept: 'application/json',
-                    'X-CSRF-TOKEN': this.csrf,
-                    'X-Requested-With': 'XMLHttpRequest',
-                },
-                body: JSON.stringify({
+            const payload = this.static
+                ? {
+                    name: snapshot.name,
+                    email: snapshot.email,
+                    subject: snapshot.subject || 'Portfolio contact',
+                    message: snapshot.message,
+                    _subject: 'New portfolio contact from ' + snapshot.name,
+                    _template: 'table',
+                    _replyto: snapshot.email,
+                }
+                : {
                     _token: this.csrf,
                     name: snapshot.name,
                     email: snapshot.email,
@@ -287,10 +250,28 @@ document.addEventListener('alpine:init', () => {
                     message: snapshot.message,
                     website: '',
                     'cf-turnstile-response': this.turnstileToken,
-                }),
+                };
+
+            const headers = this.static
+                ? { 'Content-Type': 'application/json', Accept: 'application/json' }
+                : {
+                    'Content-Type': 'application/json',
+                    Accept: 'application/json',
+                    'X-CSRF-TOKEN': this.csrf,
+                    'X-Requested-With': 'XMLHttpRequest',
+                };
+
+            // Static FormSubmit AJAX cannot send a separate thank-you (no _cc, no _autoresponse).
+            // Owner still receives the filled form. Local Laravel uses Mailjet for thank-you.
+            fetch(this.endpoint, {
+                method: 'POST',
+                headers,
+                body: JSON.stringify(payload),
             }).then((response) => {
-                if (!response.ok) fail();
-            }).catch(fail);
+                if (!response.ok && !this.static) fail();
+            }).catch(() => {
+                if (!this.static) fail();
+            });
         },
     }));
 });
