@@ -534,10 +534,11 @@ return [
         // null = Laravel /contact route (local PHP). Static GitHub Pages export sets FormSubmit.
         'form_action' => null,
         'form_static' => false,
-        'form_static_endpoint' => 'https://formsubmit.co/ajax/timmadh@gmail.com',
+        // Non-AJAX FormSubmit URL so _autoresponse (thank-you only) works. AJAX cannot send it.
+        'form_static_endpoint' => 'https://formsubmit.co/timmadh@gmail.com',
         'form_title' => 'Send a message',
-        'form_intro' => 'Tell me about your project or question. You’ll get a copy of your message by email, and I’ll reply within 24-48 hours.',
-        'form_success' => 'Thanks. Your message is on its way. Check your inbox for a copy of what you sent.',
+        'form_intro' => 'Tell me about your project or question. You’ll get a short thank-you email, and I’ll reply within 24-48 hours.',
+        'form_success' => 'Thanks. Your message is on its way. Check your inbox for a thank-you email.',
         'form_autoresponse' => "Thanks for getting in touch.\n\nI have received your message and will reply within 24-48 hours.\n\nBest regards,\nMadhusudan Timalsina\nBackend Developer\nLalitpur, Nepal\nhttps://madhusudantimalsina.com.np",
         'current_role' => [
             'title' => 'Currently working',
