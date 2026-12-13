@@ -270,6 +270,6 @@ class PortfolioPagesTest extends TestCase
         $response->assertSee('JWT (JSON Web Token)', false);
         $response->assertSee('OAuth 2.0', false);
         $response->assertDontSee('Auth0', false);
-        $response->assertSee('View all', false);
+        $response->assertSee('Tech Stack', false);
     }
 }
