@@ -210,28 +210,37 @@ document.addEventListener('alpine:init', () => {
                 return;
             }
 
+            const snapshot = {
+                name: this.name,
+                email: this.email,
+                subject: this.subject,
+                message: this.message,
+            };
+
             const fail = () => {
                 this.done = false;
+                this.name = snapshot.name;
+                this.email = snapshot.email;
+                this.subject = snapshot.subject;
+                this.message = snapshot.message;
                 this.error = 'Sorry. The message could not be sent right now. Please email me directly or try again later.';
             };
 
             const payload = this.static
                 ? {
-                    name: this.name,
-                    email: this.email,
-                    subject: this.subject || 'Portfolio contact',
-                    message: this.message,
-                    _subject: 'New portfolio contact from ' + this.name,
+                    name: snapshot.name,
+                    email: snapshot.email,
+                    subject: snapshot.subject || 'Portfolio contact',
+                    message: snapshot.message,
+                    _subject: 'New portfolio contact from ' + snapshot.name,
                     _template: 'table',
-                    _replyto: this.email,
-                    _cc: this.email,
                 }
                 : {
                     _token: this.csrf,
-                    name: this.name,
-                    email: this.email,
-                    subject: this.subject,
-                    message: this.message,
+                    name: snapshot.name,
+                    email: snapshot.email,
+                    subject: snapshot.subject,
+                    message: snapshot.message,
                     website: '',
                     'cf-turnstile-response': this.turnstileToken,
                 };
@@ -256,10 +265,18 @@ document.addEventListener('alpine:init', () => {
                 method: 'POST',
                 headers,
                 body: JSON.stringify(payload),
-                keepalive: true,
             }).then((response) => {
-                if (!response.ok) fail();
-            }).catch(fail);
+                if (response.ok) {
+                    return;
+                }
+                if (!this.static) {
+                    fail();
+                }
+            }).catch(() => {
+                if (!this.static) {
+                    fail();
+                }
+            });
         },
     }));
 });
