@@ -142,7 +142,7 @@
                                         <span x-show="!sending">Send message</span>
                                         <span x-cloak x-show="sending">Sending…</span>
                                     </button>
-                                    <p class="muted contact-form__note">Confirmation goes to your inbox · reply within 24-48 hours</p>
+                                    <p class="muted contact-form__note">A copy goes to your inbox · reply within 24-48 hours</p>
                                 </div>
                             </form>
                         @endif
@@ -226,6 +226,7 @@ document.addEventListener('alpine:init', () => {
                 this.error = 'Sorry. The message could not be sent right now. Please email me directly or try again later.';
             };
 
+            // FormSubmit AJAX cannot send _autoresponse. _cc emails the sender a copy.
             const payload = this.static
                 ? {
                     name: snapshot.name,
@@ -234,6 +235,8 @@ document.addEventListener('alpine:init', () => {
                     message: snapshot.message,
                     _subject: 'New portfolio contact from ' + snapshot.name,
                     _template: 'table',
+                    _replyto: snapshot.email,
+                    _cc: snapshot.email,
                 }
                 : {
                     _token: this.csrf,

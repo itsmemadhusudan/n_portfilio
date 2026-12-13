@@ -536,8 +536,8 @@ return [
         'form_static' => false,
         'form_static_endpoint' => 'https://formsubmit.co/ajax/timmadh@gmail.com',
         'form_title' => 'Send a message',
-        'form_intro' => 'Tell me about your project or question. You’ll get a confirmation email and I’ll reply from my inbox within 24-48 hours.',
-        'form_success' => 'Thanks. Your message is on its way. Check your inbox for a confirmation email.',
+        'form_intro' => 'Tell me about your project or question. You’ll get a copy of your message by email, and I’ll reply within 24-48 hours.',
+        'form_success' => 'Thanks. Your message is on its way. Check your inbox for a copy of what you sent.',
         'form_autoresponse' => "Thanks for getting in touch.\n\nI have received your message and will reply within 24-48 hours.\n\nBest regards,\nMadhusudan Timalsina\nBackend Developer\nLalitpur, Nepal\nhttps://madhusudantimalsina.com.np",
         'current_role' => [
             'title' => 'Currently working',

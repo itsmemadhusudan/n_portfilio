@@ -174,7 +174,7 @@
             <div class="contact-page__main">
                                     <div class="contact-page__form-shell">
                         <h2 class="section-title" style="font-size:1.35rem">Send a message</h2>
-                        <p class="muted" style="margin:0.5rem 0 1.35rem">Tell me about your project or question. You’ll get a confirmation email and I’ll reply from my inbox within 24-48 hours.</p>
+                        <p class="muted" style="margin:0.5rem 0 1.35rem">Tell me about your project or question. You’ll get a copy of your message by email, and I’ll reply within 24-48 hours.</p>
 
                                                     
                             <form
@@ -183,7 +183,7 @@
                                 method="POST"
                                 class="contact-form"
                                 novalidate
-                                x-data="contactForm(JSON.parse('{\u0022static\u0022:true,\u0022endpoint\u0022:\u0022https:\\\/\\\/formsubmit.co\\\/ajax\\\/timmadh@gmail.com\u0022,\u0022csrf\u0022:\u0022\u0022,\u0022success\u0022:\u0022Thanks. Your message is on its way. Check your inbox for a confirmation email.\u0022,\u0022autoresponse\u0022:\u0022Thanks for getting in touch.\\n\\nI have received your message and will reply within 24-48 hours.\\n\\nBest regards,\\nMadhusudan Timalsina\\nBackend Developer\\nLalitpur, Nepal\\nhttps:\\\/\\\/madhusudantimalsina.com.np\u0022}'))"
+                                x-data="contactForm(JSON.parse('{\u0022static\u0022:true,\u0022endpoint\u0022:\u0022https:\\\/\\\/formsubmit.co\\\/ajax\\\/timmadh@gmail.com\u0022,\u0022csrf\u0022:\u0022\u0022,\u0022success\u0022:\u0022Thanks. Your message is on its way. Check your inbox for a copy of what you sent.\u0022,\u0022autoresponse\u0022:\u0022Thanks for getting in touch.\\n\\nI have received your message and will reply within 24-48 hours.\\n\\nBest regards,\\nMadhusudan Timalsina\\nBackend Developer\\nLalitpur, Nepal\\nhttps:\\\/\\\/madhusudantimalsina.com.np\u0022}'))"
                                 @submit.prevent="submit"
                             >
                                 
@@ -227,7 +227,7 @@
                                         <span x-show="!sending">Send message</span>
                                         <span x-cloak x-show="sending">Sending…</span>
                                     </button>
-                                    <p class="muted contact-form__note">Confirmation goes to your inbox · reply within 24-48 hours</p>
+                                    <p class="muted contact-form__note">A copy goes to your inbox · reply within 24-48 hours</p>
                                 </div>
                             </form>
                                             </div>
@@ -406,6 +406,7 @@ document.addEventListener('alpine:init', () => {
                 this.error = 'Sorry. The message could not be sent right now. Please email me directly or try again later.';
             };
 
+            // FormSubmit AJAX cannot send _autoresponse. _cc emails the sender a copy.
             const payload = this.static
                 ? {
                     name: snapshot.name,
@@ -414,6 +415,8 @@ document.addEventListener('alpine:init', () => {
                     message: snapshot.message,
                     _subject: 'New portfolio contact from ' + snapshot.name,
                     _template: 'table',
+                    _replyto: snapshot.email,
+                    _cc: snapshot.email,
                 }
                 : {
                     _token: this.csrf,
