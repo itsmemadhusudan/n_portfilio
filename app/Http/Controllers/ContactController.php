@@ -6,13 +6,14 @@ use App\Http\Requests\ContactRequest;
 use App\Mail\ContactMessageConfirmation;
 use App\Mail\ContactMessageReceived;
 use App\Services\MailjetMailer;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Log;
 use Throwable;
 
 class ContactController extends Controller
 {
-    public function store(ContactRequest $request, MailjetMailer $mailjet): RedirectResponse
+    public function store(ContactRequest $request, MailjetMailer $mailjet): JsonResponse|RedirectResponse
     {
         $data = $request->validated();
         $subject = filled($data['subject'] ?? null)
@@ -22,49 +23,55 @@ class ContactController extends Controller
         // Always deliver the filled form data to this inbox.
         $ownerEmail = 'timmadh@gmail.com';
         $visitorEmail = $data['email'];
+        $wantsJson = $request->expectsJson() || $request->ajax();
 
-        try {
-            $ownerMail = new ContactMessageReceived(
-                senderName: $data['name'],
-                senderEmail: $visitorEmail,
-                subjectLine: $subject,
-                bodyMessage: $data['message'],
-            );
+        dispatch(function () use ($mailjet, $data, $subject, $ownerEmail, $visitorEmail): void {
+            try {
+                $ownerMail = new ContactMessageReceived(
+                    senderName: $data['name'],
+                    senderEmail: $visitorEmail,
+                    subjectLine: $subject,
+                    bodyMessage: $data['message'],
+                );
 
-            $confirmMail = new ContactMessageConfirmation(
-                senderName: $data['name'],
-                subjectLine: $subject,
-                bodyMessage: $data['message'],
-            );
+                $confirmMail = new ContactMessageConfirmation(
+                    senderName: $data['name'],
+                    subjectLine: $subject,
+                    bodyMessage: $data['message'],
+                );
 
-            // 1) Full form data → your inbox
-            $mailjet->send(
-                to: ['email' => $ownerEmail, 'name' => 'Madhusudan Timalsina'],
-                subject: 'New portfolio contact from '.$data['name'].' — '.$subject,
-                html: $ownerMail->render(),
-                replyTo: ['email' => $visitorEmail, 'name' => $data['name']],
-            );
+                $mailjet->sendMessages([
+                    $mailjet->message(
+                        to: ['email' => $ownerEmail, 'name' => 'Madhusudan Timalsina'],
+                        subject: 'New portfolio contact from '.$data['name'].' — '.$subject,
+                        html: $ownerMail->render(),
+                        replyTo: ['email' => $visitorEmail, 'name' => $data['name']],
+                    ),
+                    $mailjet->message(
+                        to: ['email' => $visitorEmail, 'name' => $data['name']],
+                        subject: $confirmMail->envelope()->subject ?? 'Thanks for reaching out | Madhusudan Timalsina',
+                        html: $confirmMail->render(),
+                        replyTo: ['email' => $ownerEmail, 'name' => 'Madhusudan Timalsina'],
+                    ),
+                ]);
 
-            // 2) Thank-you confirmation → the person who filled the form
-            $mailjet->send(
-                to: ['email' => $visitorEmail, 'name' => $data['name']],
-                subject: $confirmMail->envelope()->subject ?? 'Thanks for reaching out | Madhusudan Timalsina',
-                html: $confirmMail->render(),
-            );
+                Log::info('Contact form mail sent via Mailjet', [
+                    'to_owner' => $ownerEmail,
+                    'to_visitor' => $visitorEmail,
+                    'subject' => $subject,
+                ]);
+            } catch (Throwable $e) {
+                Log::error('Contact form mail failed', [
+                    'error' => $e->getMessage(),
+                ]);
+            }
+        })->afterResponse();
 
-            Log::info('Contact form mail sent via Mailjet', [
-                'to_owner' => $ownerEmail,
-                'to_visitor' => $visitorEmail,
-                'subject' => $subject,
+        if ($wantsJson) {
+            return response()->json([
+                'ok' => true,
+                'message' => config('portfolio.contact.form_success'),
             ]);
-        } catch (Throwable $e) {
-            Log::error('Contact form mail failed', [
-                'error' => $e->getMessage(),
-            ]);
-
-            return back()
-                ->withInput()
-                ->with('contact_error', 'Sorry. The message could not be sent right now. Please email me directly or try again later.');
         }
 
         return redirect()

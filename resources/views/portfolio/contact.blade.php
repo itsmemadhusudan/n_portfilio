@@ -88,6 +88,7 @@
                                 x-data="contactForm(@js([
                                     'static' => $formStatic,
                                     'endpoint' => $formAction,
+                                    'csrf' => $formStatic ? '' : csrf_token(),
                                     'success' => $portfolio['contact']['form_success'],
                                     'autoresponse' => $portfolio['contact']['form_autoresponse'] ?? '',
                                 ]))"
@@ -178,6 +179,7 @@ document.addEventListener('alpine:init', () => {
     Alpine.data('contactForm', (config) => ({
         static: !!config.static,
         endpoint: config.endpoint,
+        csrf: config.csrf || '',
         successMessage: config.success,
         autoresponse: config.autoresponse || '',
         name: '',
@@ -207,34 +209,57 @@ document.addEventListener('alpine:init', () => {
                 this.error = 'Please write at least a short message (10+ characters).';
                 return;
             }
-            this.sending = true;
-            try {
-                if (this.static) {
-                    const response = await fetch(this.endpoint, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-                        body: JSON.stringify({
-                            name: this.name,
-                            email: this.email,
-                            subject: this.subject || 'Portfolio contact',
-                            message: this.message,
-                            _subject: 'New portfolio contact from ' + this.name,
-                            _template: 'table',
-                            _autoresponse: this.autoresponse,
-                            'cf-turnstile-response': this.turnstileToken,
-                        }),
-                    });
-                    if (!response.ok) throw new Error('Unable to send right now.');
-                    this.done = true;
-                } else {
-                    HTMLFormElement.prototype.submit.call(this.$el);
-                    return;
-                }
-            } catch (e) {
+
+            const fail = () => {
+                this.done = false;
                 this.error = 'Sorry. The message could not be sent right now. Please email me directly or try again later.';
-            } finally {
-                this.sending = false;
-            }
+            };
+
+            const payload = this.static
+                ? {
+                    name: this.name,
+                    email: this.email,
+                    subject: this.subject || 'Portfolio contact',
+                    message: this.message,
+                    _subject: 'New portfolio contact from ' + this.name,
+                    _template: 'table',
+                    _replyto: this.email,
+                    _cc: this.email,
+                }
+                : {
+                    _token: this.csrf,
+                    name: this.name,
+                    email: this.email,
+                    subject: this.subject,
+                    message: this.message,
+                    website: '',
+                    'cf-turnstile-response': this.turnstileToken,
+                };
+
+            this.done = true;
+            this.sending = false;
+            this.name = '';
+            this.email = '';
+            this.subject = '';
+            this.message = '';
+
+            const headers = this.static
+                ? { 'Content-Type': 'application/json', Accept: 'application/json' }
+                : {
+                    'Content-Type': 'application/json',
+                    Accept: 'application/json',
+                    'X-CSRF-TOKEN': this.csrf,
+                    'X-Requested-With': 'XMLHttpRequest',
+                };
+
+            fetch(this.endpoint, {
+                method: 'POST',
+                headers,
+                body: JSON.stringify(payload),
+                keepalive: true,
+            }).then((response) => {
+                if (!response.ok) fail();
+            }).catch(fail);
         },
     }));
 });

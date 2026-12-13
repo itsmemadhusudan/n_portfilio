@@ -14,9 +14,10 @@ class ContactFormTest extends TestCase
                 'success' => $success,
             ], 200),
             'https://api.mailjet.com/*' => Http::response([
-                'Messages' => [[
-                    'Status' => 'success',
-                ]],
+                'Messages' => [
+                    ['Status' => 'success'],
+                    ['Status' => 'success'],
+                ],
             ], 200),
         ]);
     }
@@ -37,7 +38,18 @@ class ContactFormTest extends TestCase
         $response->assertRedirect(route('contact').'#contact-form');
         $response->assertSessionHas('contact_success');
 
-        Http::assertSentCount(3); // 1 turnstile + 2 mailjet
+        Http::assertSentCount(2); // 1 turnstile + 1 Mailjet request (owner + confirmation)
+        Http::assertSent(function ($request) {
+            if (! str_contains($request->url(), 'api.mailjet.com')) {
+                return false;
+            }
+
+            $messages = $request['Messages'] ?? [];
+
+            return count($messages) === 2
+                && $messages[0]['To'][0]['Email'] === 'timmadh@gmail.com'
+                && $messages[1]['To'][0]['Email'] === 'visitor@example.com';
+        });
     }
 
     public function test_contact_form_rejects_honeypot_bots(): void
@@ -87,7 +99,7 @@ class ContactFormTest extends TestCase
         Http::assertNotSent(fn ($request) => str_contains($request->url(), 'api.mailjet.com'));
     }
 
-    public function test_contact_form_shows_error_when_mailjet_fails(): void
+    public function test_contact_form_returns_success_before_mail_finishes(): void
     {
         Http::fake([
             'https://challenges.cloudflare.com/*' => Http::response(['success' => true], 200),
@@ -102,7 +114,25 @@ class ContactFormTest extends TestCase
             'cf-turnstile-response' => 'test-token',
         ]);
 
-        $response->assertRedirect();
-        $response->assertSessionHas('contact_error');
+        $response->assertRedirect(route('contact').'#contact-form');
+        $response->assertSessionHas('contact_success');
+        $response->assertSessionMissing('contact_error');
+    }
+
+    public function test_contact_form_ajax_returns_json_success(): void
+    {
+        $this->fakeTurnstile(true);
+
+        $response = $this->from('/contact')->postJson('/contact', [
+            'name' => 'Test Visitor',
+            'email' => 'visitor@example.com',
+            'subject' => 'Hello',
+            'message' => 'I would like to discuss a Laravel API project with you.',
+            'website' => '',
+            'cf-turnstile-response' => 'test-token',
+        ]);
+
+        $response->assertOk();
+        $response->assertJson(['ok' => true]);
     }
 }
