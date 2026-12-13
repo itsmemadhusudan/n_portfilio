@@ -1352,6 +1352,40 @@ html.dark .work-card__tag {
     color: rgba(255, 255, 255, 0.8);
 }
 
+.section-tabs {
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+}
+
+.section-tabs__inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.15rem;
+    padding-top: 0.85rem;
+    padding-bottom: 0;
+    overflow-x: auto;
+}
+
+.section-tabs__link {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.7rem 0.95rem;
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    font-weight: 600;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+}
+
+.section-tabs__link:hover {
+    color: var(--primary);
+}
+
+.section-tabs__link.is-active {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+}
+
 .page-body {
     padding: 3.5rem 0 5rem;
 }

@@ -516,29 +516,16 @@ return [
     'header_nav' => [
         ['label' => 'Home', 'type' => 'route', 'route' => 'home'],
         ['label' => 'Services', 'type' => 'route', 'route' => 'services'],
-        [
-            'label' => 'Stack',
-            'type' => 'dropdown',
-            'children' => [
-                ['label' => 'PHP', 'route' => 'stack.show', 'params' => ['slug' => 'php']],
-                ['label' => 'Laravel', 'route' => 'stack.show', 'params' => ['slug' => 'laravel']],
-                ['label' => 'React', 'route' => 'stack.show', 'params' => ['slug' => 'react']],
-                ['label' => 'Node.js', 'route' => 'stack.show', 'params' => ['slug' => 'nodejs']],
-                ['label' => 'View all', 'route' => 'skills'],
-            ],
-        ],
-        [
-            'label' => 'Pages',
-            'type' => 'dropdown',
-            'children' => [
-                ['label' => 'Projects', 'route' => 'projects'],
-                ['label' => 'Technology Stack', 'route' => 'skills'],
-                ['label' => 'Blog', 'route' => 'blog'],
-                ['label' => 'Education', 'route' => 'education'],
-                ['label' => 'About', 'route' => 'about'],
-            ],
-        ],
+        ['label' => 'Tech Stack', 'type' => 'route', 'route' => 'skills'],
     ],
+    'section_tabs' => [
+        ['label' => 'Projects', 'route' => 'projects', 'keys' => ['projects']],
+        ['label' => 'Tech Stack', 'route' => 'skills', 'keys' => ['skills']],
+        ['label' => 'Blog', 'route' => 'blog', 'keys' => ['blog']],
+        ['label' => 'Education', 'route' => 'education', 'keys' => ['education']],
+        ['label' => 'About', 'route' => 'about', 'keys' => ['about']],
+    ],
+
     'contact' => [
         'title' => 'Let’s build something together.',
         'blurb' => 'Hire a PHP and backend developer in Lalitpur, Nepal. Available for freelance work across Laravel, MySQL, REST API development, database design and backend architecture, for clients in Kathmandu and remote teams.',

@@ -14,3 +14,4 @@
         @endif
     </div>
 </section>
+@include('partials.section-tabs')
