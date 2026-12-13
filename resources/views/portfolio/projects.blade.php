@@ -2,9 +2,9 @@
 
 @section('content')
     <x-page-header
-        eyebrow="Selected work"
+        eyebrow="Case studies"
         :title="$seo['h1']"
-        subtitle="Developer portfolio case studies across APIs, databases, Laravel apps and modern UI."
+        subtitle="Selected product work across APIs, databases, Laravel apps, React interfaces and mobile-first builds."
     />
 
     <section class="page-body" x-data="projectFilters(@js($projects))" x-init="init()" data-project-filters>
@@ -33,14 +33,14 @@
                 </div>
             </div>
 
-            <div class="card-grid card-grid--3">
+            <div class="card-grid card-grid--3 project-index">
                 @foreach ($projects as $project)
                     <div x-show="matches(@js($project['type'] ?? ''), @js($project['tech'] ?? []))">
                         @include('portfolio.partials.project-card', ['project' => $project, 'skillMap' => $skillMap])
                     </div>
                 @endforeach
             </div>
-            <p class="muted" style="margin-top:1.25rem" x-show="visibleCount === 0" x-cloak>No projects match these filters.</p>
+            <p class="muted" style="margin-top:1.25rem" x-show="visibleCount === 0" x-cloak>No case studies match these filters.</p>
         </div>
     </section>
 @endsection

@@ -69,6 +69,12 @@ class PortfolioController extends Controller
             $schema['sameAs'] = $project['live_url'];
         }
 
+        $relatedProjects = array_values(array_filter(
+            Portfolio::projects(),
+            fn ($item) => ($item['slug'] ?? null) !== $slug
+        ));
+        $relatedProjects = array_slice($relatedProjects, 0, 3);
+
         return $this->page('portfolio.project-show', 'projects', [
             'project' => $project,
             'skillMap' => Portfolio::skillMap(),
@@ -76,12 +82,14 @@ class PortfolioController extends Controller
                 Portfolio::services(),
                 fn ($service) => in_array($slug, $service['projects'] ?? [], true)
             )),
+            'relatedProjects' => $relatedProjects,
         ], [
             'title' => $name.' Case Study | Madhusudan Timalsina',
             'description' => $summary.' Case study by Madhusudan Timalsina, a PHP and backend developer in Nepal.',
             'path' => '/projects/'.$slug,
             'h1' => $name,
-            'parent' => ['name' => 'Projects', 'path' => '/projects'],
+            'faqs' => $project['faqs'] ?? [],
+            'parent' => ['name' => 'Case studies', 'path' => '/projects'],
             'extra_schema' => [$schema],
         ]);
     }

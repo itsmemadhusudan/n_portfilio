@@ -189,7 +189,11 @@ class PortfolioPagesTest extends TestCase
 
         $response->assertOk();
         $response->assertSee('Yfasma', false);
+        $response->assertSee('Case study', false);
         $response->assertSee('Tech stack', false);
+        $response->assertSee('Approach', false);
+        $response->assertSee('Challenges', false);
+        $response->assertSee('More case studies', false);
     }
 
     public function test_project_show_returns_404_for_unknown_slug(): void

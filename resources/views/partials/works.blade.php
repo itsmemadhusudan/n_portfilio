@@ -42,7 +42,7 @@
                         @if ($stack)
                             <span class="work-card__stack">{{ implode(' · ', $stack) }}</span>
                         @endif
-                        <span class="work-card__cta">View project</span>
+                        <span class="work-card__cta">View case study</span>
                     </div>
                 </a>
             @endforeach
