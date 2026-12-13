@@ -172,15 +172,16 @@ class PortfolioPagesTest extends TestCase
         return trim(preg_replace('/\s+/', ' ', strip_tags($match[1] ?? '')));
     }
 
-    public function test_projects_page_has_filter_markup(): void
+    public function test_projects_page_lists_case_studies(): void
     {
         $response = $this->get('/projects');
 
         $response->assertOk();
-        $response->assertSee('data-project-filters', false);
-        $response->assertSee('projectFilters(', false);
-        $response->assertSee('Filter by type', false);
-        $response->assertSee('Filter by technology', false);
+        $response->assertSee('Case studies', false);
+        $response->assertDontSee('Filter by type', false);
+        $response->assertDontSee('Filter by technology', false);
+        $response->assertSee('View case study', false);
+        $response->assertSee('Yfasma', false);
     }
 
     public function test_project_show_returns_200_for_known_slug(): void

@@ -20,7 +20,7 @@
         @foreach (array_slice($tech, 0, 4) as $slug)
             @php $skill = $skillMap[$slug] ?? null; @endphp
             @if ($skill)
-                <a href="{{ route('projects', ['tech' => $slug]) }}" class="chip">{{ $skill['name'] }}</a>
+                <a href="{{ route('stack.show', $skill['slug']) }}" class="chip">{{ $skill['name'] }}</a>
             @else
                 <span class="chip">{{ $slug }}</span>
             @endif

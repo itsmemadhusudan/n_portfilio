@@ -39,7 +39,6 @@ class PortfolioController extends Controller
     {
         return $this->page('portfolio.projects', 'projects', [
             'projects' => Portfolio::projects(),
-            'skills' => Portfolio::skills(),
             'skillMap' => Portfolio::skillMap(),
         ]);
     }
